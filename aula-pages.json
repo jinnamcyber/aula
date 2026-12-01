@@ -1,0 +1,4 @@
+---
+layout: null
+---
+{"files":[{% for f in site.static_files %}{{ f.path | jsonify }},{% endfor %}{% for p in site.pages %}{{ p.url | jsonify }},{% endfor %}null]}

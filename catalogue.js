@@ -1,0 +1,138 @@
+const AULA_SEED = [
+  {
+    "group": "SG3 葡語",
+    "title": "U7 城市指路複習",
+    "desc": "Revisão da Unidade 7",
+    "url": "https://jinnamcyber.github.io/pela-cidade/revisao-u7/"
+  },
+  {
+    "group": "SG3 葡語",
+    "title": "互動城市地圖",
+    "desc": "Pela cidade · 問路與指路",
+    "url": "https://jinnamcyber.github.io/pela-cidade/"
+  },
+  {
+    "group": "SG3 葡語",
+    "title": "廣告與命令式",
+    "desc": "Publicidade e imperativo",
+    "url": "https://jinnamcyber.github.io/pela-cidade/publicidade/"
+  },
+  {
+    "group": "SG3 葡語",
+    "title": "命令式拔河",
+    "desc": "Sigam as instruções!",
+    "url": "https://jinnamcyber.github.io/imperativo-bahe/"
+  },
+  {
+    "group": "SG1 / M1 葡語",
+    "title": "U1–U6 互動複習",
+    "desc": "Português · Módulo 1",
+    "url": "https://jinnamcyber.github.io/sg1u1-6/"
+  },
+  {
+    "group": "SG1 / M1 葡語",
+    "title": "U1–U8 互動教材",
+    "desc": "Apresentar pessoas · 聆聽與練習",
+    "url": "https://jinnamcyber.github.io/m1-u1-u8-interativo/"
+  },
+  {
+    "group": "SC1 葡語",
+    "title": "描述物件與人物",
+    "desc": "Descrição de objetos e pessoas",
+    "url": "https://jinnamcyber.github.io/sc1-apoio-u2/"
+  },
+  {
+    "group": "小學與遊戲",
+    "title": "飲食習慣",
+    "desc": "P4B · Hábitos alimentares",
+    "url": "https://jinnamcyber.github.io/habitos-alimentares-p4/"
+  },
+  {
+    "group": "小學與遊戲",
+    "title": "葡語課堂遊戲",
+    "desc": "Sabe jogar, sabe falar!",
+    "url": "https://jinnamcyber.github.io/sabe-jogar-sabe-falar/"
+  },
+  {
+    "group": "小學與遊戲",
+    "title": "小四數學與科學",
+    "desc": "Jogos de aula · 分組遊戲",
+    "url": "https://jinnamcyber.github.io/jogos-de-aula/"
+  },
+  {
+    "group": "小學與遊戲",
+    "title": "搶答拔河",
+    "desc": "小四數學與科學",
+    "url": "https://jinnamcyber.github.io/qiangda-bahe/"
+  },
+  {
+    "group": "小學與遊戲",
+    "title": "eTIMSS 機試練習",
+    "desc": "小四 · 電腦作答",
+    "url": "https://jinnamcyber.github.io/etimss-practice/"
+  },
+  {
+    "group": "其他課堂",
+    "title": "電路圖互動實驗室",
+    "desc": "初中物理",
+    "url": "https://jinnamcyber.github.io/playground/"
+  },
+  {
+    "group": "其他課堂",
+    "title": "高一升學攻略",
+    "desc": "升學輔導",
+    "url": "https://jinnamcyber.github.io/elctp-gaoyi-rpg-deck/"
+  },
+  {
+    "group": "教師培訓",
+    "title": "AI 溝通工作坊",
+    "desc": "校本版 · 示範教具",
+    "url": "https://jinnamcyber.github.io/ai-comm-workshop-school/"
+  },
+  {
+    "group": "教師培訓",
+    "title": "AI 溝通工作坊",
+    "desc": "示範教具",
+    "url": "https://jinnamcyber.github.io/ai-comm-workshop/"
+  },
+  {
+    "group": "教師培訓",
+    "title": "用 Codex 做 HTML",
+    "desc": "AI 小組培訓講義",
+    "url": "https://jinnamcyber.github.io/codex-html-training/"
+  }
+];
+const AULA_EXISTING_INTERNAL = [
+  "ai-comm-workshop-school/01-植物的組成.html",
+  "ai-comm-workshop-school/02-朗讀即時回饋.html",
+  "ai-comm-workshop-school/03-天氣與衣物.html",
+  "ai-comm-workshop-school/04-乘法口訣晨操.html",
+  "ai-comm-workshop-school/05-音樂聽辨.html",
+  "ai-comm-workshop-school/06-分層工作紙-時態.html",
+  "ai-comm-workshop-school/07-小水滴去旅行.html",
+  "ai-comm-workshop-school/08-閱讀口語對答.html",
+  "ai-comm-workshop-school/09-葡文情境對話.html",
+  "ai-comm-workshop-school/10-地球自轉與公轉.html",
+  "ai-comm-workshop-school/index.template.html",
+  "ai-comm-workshop-school/share.html",
+  "ai-comm-workshop-school/works.html",
+  "ai-comm-workshop-school/簡報-同AI好好溝通.html",
+  "ai-comm-workshop/01-植物的組成.html",
+  "ai-comm-workshop/02-朗讀即時回饋.html",
+  "ai-comm-workshop/03-天氣與衣物.html",
+  "ai-comm-workshop/04-乘法口訣晨操.html",
+  "ai-comm-workshop/05-音樂聽辨.html",
+  "ai-comm-workshop/06-分層工作紙-時態.html",
+  "ai-comm-workshop/07-小水滴去旅行.html",
+  "ai-comm-workshop/08-閱讀口語對答.html",
+  "ai-comm-workshop/09-葡文情境對話.html",
+  "ai-comm-workshop/10-地球自轉與公轉.html",
+  "ai-comm-workshop/index.template.html",
+  "ai-comm-workshop/簡報-同AI好好溝通.html",
+  "pela-cidade/publicidade/index.html",
+  "pela-cidade/revisao-u7/index.html",
+  "pela-cidade/src/index.html",
+  "pela-cidade/src/student.html",
+  "pela-cidade/指路互動地圖.html",
+  "sg1u1-6/turma/index.html"
+];
