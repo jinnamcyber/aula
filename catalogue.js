@@ -37,6 +37,12 @@ const AULA_SEED = [
   },
   {
     "group": "SC1 葡語",
+    "title": "U2 偵探破案 · 誰拿了書包？",
+    "desc": "O caso da mochila · Lições 1–6",
+    "url": "https://jinnamcyber.github.io/sc1-u2-caso/"
+  },
+  {
+    "group": "SC1 葡語",
     "title": "描述物件與人物",
     "desc": "Descrição de objetos e pessoas",
     "url": "https://jinnamcyber.github.io/sc1-apoio-u2/"
