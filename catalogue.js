@@ -1,6 +1,12 @@
 const AULA_SEED = [
   {
     "group": "SG3 葡語",
+    "title": "U7–U8 過渡練習",
+    "desc": "De «Vai!» a «Já foste?» · 命令式到過去式",
+    "url": "https://jinnamcyber.github.io/aula/SG3/U7-U8-Transicao/"
+  },
+  {
+    "group": "SG3 葡語",
     "title": "U7 聽力測驗",
     "desc": "Teste de Compreensão Oral · 慢速自然語音",
     "url": "https://jinnamcyber.github.io/aula/SG3/U7-Compreensao-Oral/"
