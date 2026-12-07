@@ -1,0 +1,36 @@
+{
+  "provider": "Microsoft Neural Speech via edge-tts",
+  "locale": "pt-PT",
+  "voices": {
+    "F": "pt-PT-RaquelNeural",
+    "M": "pt-PT-DuarteNeural"
+  },
+  "rate": "-18%",
+  "tracks": {
+    "parte1": {
+      "file": "audio/parte1.mp3",
+      "duration_sec": 88.8,
+      "title": "Parte 1. Avisos e frases curtas."
+    },
+    "parte2": {
+      "file": "audio/parte2.mp3",
+      "duration_sec": 110.0,
+      "title": "Parte 2. Como chego às Ruínas de São Paulo?"
+    },
+    "parte3": {
+      "file": "audio/parte3.mp3",
+      "duration_sec": 106.2,
+      "title": "Parte 3. Vamos à Taipa!"
+    },
+    "parte4": {
+      "file": "audio/parte4.mp3",
+      "duration_sec": 76.7,
+      "title": "Parte 4. Conselhos antes do passeio."
+    },
+    "completo": {
+      "file": "audio/teste-completo.mp3",
+      "duration_sec": 870.4,
+      "title": "Teste Completo (2 audições por parte)"
+    }
+  }
+}

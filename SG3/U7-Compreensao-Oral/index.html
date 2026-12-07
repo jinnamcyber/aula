@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SG3 · Unidade 7 — Teste de Compreensão Oral</title>
+<style>
+:root{
+  --ink:#26213e;
+  --muted:#4c4663;
+  --navy:#30224f;
+  --purple:#563eb1;
+  --paper:#fff8e9;
+  --card:#fffdf6;
+  --yellow:#ffdd61;
+  --orange:#ffc8a2;
+  --green:#bbec80;
+  --sky:#88dad9;
+  --pink:#ffa8c0;
+  --lilac:#dfd0ff;
+  --ok:#2b6b2f;
+  --ok-bg:#d7f3c8;
+  --err:#a83c2b;
+  --err-bg:#ffe0d8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background-color:var(--paper);
+  background-image:radial-gradient(#e1cfa9 .95px,transparent 1px);
+  background-size:9px 9px;
+  color:var(--ink);
+  font:17px/1.5 "Avenir Next","Helvetica Neue",Arial,"PingFang HK","Microsoft JhengHei",sans-serif;
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1978a8;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+
+.zh{display:none;color:var(--muted);font-weight:500}
+body.bilingual .zh{display:inline}
+body.bilingual .zh-block{display:block}
+.zh-block{display:none;color:var(--muted);font-weight:500;font-size:15.5px;margin-top:2px}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,3.6vw,42px) 72px}
+
+/* Top Brand Header (SG1 style) */
+header.site-hdr{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  min-height:76px;padding:12px 0;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px}
+.logo{
+  display:grid;place-items:center;
+  background:var(--yellow);color:var(--ink);
+  border:2px solid var(--ink);border-radius:9px;
+  width:44px;height:44px;font-weight:900;font-size:17px;
+  box-shadow:2px 2px 0 var(--ink);transform:rotate(-5deg);
+}
+.brand-sub{font-size:14px;color:var(--muted);font-weight:600;display:block;line-height:1.2}
+.hdr-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Comic Neo-Brutalist Buttons */
+.cbtn{
+  border:2px solid var(--ink);border-radius:9px;
+  background:#fffdf5;color:var(--ink);
+  padding:7px 13px;font-size:15.5px;font-weight:750;
+  box-shadow:2px 2px 0 var(--ink);
+  transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease;
+}
+.cbtn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.cbtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.cbtn[aria-pressed="true"],.cbtn.active{background:var(--yellow)}
+.cbtn.dark{background:var(--purple);color:#fffdf6}
+.cbtn.dark:hover{background:#47309b}
+.cbtn.primary{background:var(--yellow);color:var(--ink);padding:10px 18px;font-size:16.5px;box-shadow:3px 3px 0 var(--ink)}
+
+/* Hero Banner (SG1 purple comic hero) */
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:grid;grid-template-columns:1.25fr 0.9fr;align-items:center;gap:18px;
+  background:radial-gradient(circle at 82% 20%,#6e54cf 0%,#563eb1 58%,#432d94 100%);
+  color:#fff9e9;
+  border:2px solid var(--ink);border-radius:20px;
+  box-shadow:5px 6px 0 var(--ink);
+  padding:clamp(22px,3.6vw,42px);
+  margin-bottom:20px;
+}
+.eyebrow{
+  display:inline-block;
+  font-family:"Courier New",monospace;font-weight:800;font-size:15px;letter-spacing:.05em;
+  color:var(--ink);background:var(--yellow);
+  padding:3px 12px;border:2px solid var(--ink);border-radius:4px;
+  transform:rotate(-1deg);
+}
+.hero h1{
+  font-family:"Avenir Next",Arial,sans-serif;font-weight:800;
+  font-size:clamp(30px,3.8vw,48px);letter-spacing:-.035em;line-height:1.05;
+  margin:14px 0 10px;
+}
+.hero h1 em{font-family:Georgia,serif;color:var(--yellow);font-style:italic}
+.hero-sub{color:#fff3c5;font-size:16.5px;font-weight:600;max-width:52ch}
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hero-tag{
+  font-family:"Courier New",monospace;font-weight:800;font-size:14px;
+  background:rgba(255,248,233,.14);border:1.5px solid rgba(255,221,97,.7);
+  color:#fff8dc;padding:3px 10px;border-radius:999px;
+}
+.hero-art{display:grid;place-items:center}
+.hero-art svg{width:100%;max-width:340px;height:auto;display:block}
+
+/* Sticky Classroom Control Bar */
+.ctrl-bar{
+  position:sticky;top:10px;z-index:30;
+  background:var(--card);
+  border:2px solid var(--ink);border-radius:14px;
+  box-shadow:4px 4px 0 var(--ink);
+  padding:11px 16px;margin-bottom:18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.ctrl-group{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ctrl-lbl{
+  font-family:"Courier New",monospace;font-weight:800;font-size:14px;
+  color:var(--muted);text-transform:uppercase;letter-spacing:.04em;
+}
+.pill-stat{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border:2px solid var(--ink);border-radius:999px;
+  background:var(--yellow);font-size:15px;font-weight:800;
+}
+.prog-strip{
+  width:100%;height:11px;border:2px solid var(--ink);border-radius:999px;
+  background:#fff;overflow:hidden;margin-top:4px;
+}
+.prog-strip i{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,#563eb1,#ff7a6b,#ffdd61);
+  transition:width .25s ease;
+}
+
+/* Full Exam Audio Strip */
+.full-audio{
+  background:#f4eeff;
+  border:2px solid var(--ink);border-radius:14px;
+  box-shadow:3px 4px 0 var(--ink);
+  padding:14px 18px;margin-bottom:18px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.full-audio-info strong{font-size:17px;display:block}
+.full-audio-info span{font-size:15px;color:var(--muted)}
+.full-audio audio{flex:1 1 280px;height:40px}
+
+/* Student Info Panel */
+.id-panel{
+  background:var(--card);border:2px solid var(--ink);border-radius:14px;
+  box-shadow:3px 4px 0 var(--ink);
+  padding:14px 18px;margin-bottom:24px;
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;
+}
+.id-panel label{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:15px}
+.id-panel input{
+  border:2px solid var(--ink);border-radius:9px;padding:8px 11px;
+  background:#fffdf6;font-size:16px;
+}
+.id-panel input:focus{background:#fff9dc}
+
+/* Part Cards (SG1 comic panel + pastel halftone header) */
+.part-card{
+  --tint:var(--yellow);
+  background:var(--card);
+  border:2px solid var(--ink);border-radius:16px;
+  box-shadow:4px 5px 0 var(--ink);
+  overflow:hidden;
+  margin-bottom:26px;
+}
+.part-card.t1{--tint:var(--yellow)}
+.part-card.t2{--tint:var(--sky)}
+.part-card.t3{--tint:var(--green)}
+.part-card.t4{--tint:var(--pink)}
+
+.part-top{
+  background-color:var(--tint);
+  background-image:radial-gradient(#37303d22 1px,transparent 1.2px);
+  background-size:7px 7px;
+  border-bottom:2px solid var(--ink);
+  padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.part-title-group{display:flex;align-items:center;gap:12px}
+.part-num{
+  display:grid;place-items:center;
+  width:40px;height:40px;border-radius:10px;
+  background:#fffdf6;border:2px solid var(--ink);
+  box-shadow:2px 2px 0 var(--ink);
+  font-family:"Courier New",monospace;font-weight:900;font-size:18px;
+  flex-shrink:0;
+}
+.part-top h2{font-size:clamp(21px,2.3vw,27px);font-weight:800;letter-spacing:-.025em;line-height:1.15}
+.pts-stamp{
+  background:#fffdf6;color:var(--ink);
+  border:2px solid var(--ink);border-radius:999px;
+  box-shadow:2px 2px 0 var(--ink);
+  padding:4px 12px;font-family:"Courier New",monospace;font-weight:800;font-size:15px;
+}
+
+.part-body{padding:18px 20px 22px}
+.instr{margin-bottom:14px;font-size:17px;font-weight:600}
+
+/* Audio Bar inside Part */
+.audio-box{
+  background:var(--paper);
+  border:2px solid var(--ink);border-radius:12px;
+  box-shadow:2px 3px 0 var(--ink);
+  padding:11px 14px;margin-bottom:16px;
+}
+.audio-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.audio-row audio{flex:1 1 260px;height:38px}
+.audio-status{margin-top:7px;font-size:15px;font-weight:750;color:var(--purple);min-height:1.2em}
+
+/* Transcript Box */
+.transcript{
+  display:none;
+  background:#fff9e4;border:2px dashed var(--ink);border-radius:12px;
+  padding:13px 16px;margin-bottom:16px;font-size:16px;
+}
+body.show-transcript .transcript{display:block}
+.transcript h4{
+  margin:0 0 8px;font-family:"Courier New",monospace;font-size:15px;
+  letter-spacing:.04em;text-transform:uppercase;color:var(--purple);
+}
+.transcript p{margin:5px 0}
+.spk{
+  display:inline-block;padding:1px 7px;border-radius:6px;
+  border:1.5px solid var(--ink);font-weight:800;font-size:14.5px;margin-right:5px;
+}
+.spk-f{background:var(--pink)}
+.spk-m{background:var(--sky)}
+
+/* Comic Example Note */
+.example-box{
+  background:var(--tint);
+  background-image:radial-gradient(#26213e14 1px,transparent 1.2px);
+  background-size:8px 8px;
+  border:2px solid var(--ink);border-radius:12px;
+  box-shadow:2px 3px 0 var(--ink);
+  padding:10px 14px;margin-bottom:15px;
+}
+.example-inner{
+  background:#fffdf6;border:2px solid var(--ink);border-radius:9px;
+  padding:8px 12px;font-size:16px;
+}
+.ex-tag{
+  display:inline-block;font-family:"Courier New",monospace;font-weight:900;font-size:13.5px;
+  background:var(--ink);color:#fffdf6;padding:2px 8px;border-radius:5px;margin-right:8px;
+  text-transform:uppercase;
+}
+
+/* Diagrams */
+.diagram-box{
+  background:#fffdf6;border:2px solid var(--ink);border-radius:13px;
+  box-shadow:3px 3px 0 var(--ink);
+  padding:12px;margin-bottom:16px;text-align:center;
+}
+.diagram-box svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diagram-caption{font-size:14.5px;font-weight:700;color:var(--muted);margin-top:6px}
+
+/* Question Items (SG1 tactile option style) */
+.q-item{
+  border:2px solid #968eab;border-radius:12px;
+  padding:13px 15px;margin-bottom:11px;background:#fff;
+  transition:border-color .14s ease,background-color .14s ease;
+}
+.q-item:hover{border-color:var(--ink)}
+.q-item.is-correct{background:var(--ok-bg);border-color:var(--ok);box-shadow:3px 3px 0 var(--ok)}
+.q-item.is-wrong{background:var(--err-bg);border-color:var(--err);box-shadow:3px 3px 0 var(--err)}
+.q-prompt{font-weight:750;font-size:17px;margin-bottom:9px}
+
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.opt-label{
+  display:flex;align-items:center;gap:8px;
+  border:2px solid #968eab;border-radius:10px;
+  padding:9px 12px;background:#fffdf6;cursor:pointer;font-weight:650;font-size:16px;
+  transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease,border-color .12s ease;
+}
+.opt-label:hover{border-color:var(--ink);background:#f7f2ff;transform:translate(-1px,-1px)}
+.opt-label:has(input:checked){
+  border-color:var(--ink);background:#e7defc;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.opt-label input{accent-color:var(--purple);width:18px;height:18px;flex-shrink:0;margin:0}
+
+/* V/F Rows */
+.vf-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.vf-text{flex:1 1 340px;font-weight:650;font-size:17px}
+.vf-btns{display:flex;gap:8px}
+.vf-btns .opt-label{min-width:68px;justify-content:center;font-weight:800}
+
+/* Word Bank (SG1 tile style) */
+.word-bank{
+  display:flex;flex-wrap:wrap;gap:9px;align-items:center;
+  background:#fff4ce;border:2px solid var(--ink);border-radius:12px;
+  padding:11px 14px;margin-bottom:14px;
+}
+.wb-chip{
+  background:#fff;border:2px solid var(--ink);border-radius:9px;
+  box-shadow:2px 2px 0 var(--ink);
+  padding:4px 12px;font-weight:800;font-size:16px;
+}
+.wb-chip.used-ex{background:#ece7dc;text-decoration:line-through;opacity:.65;box-shadow:none}
+.blank-select{
+  border:2px solid var(--ink);border-radius:8px;
+  background:#fff9dc;padding:5px 10px;margin:0 5px;
+  font-weight:800;font-size:16.5px;cursor:pointer;
+}
+
+.ans-hint{
+  display:none;margin-top:8px;font-size:15.5px;font-weight:800;color:var(--ok);
+}
+body.show-solutions .ans-hint,
+.q-item.is-correct .ans-hint,
+.q-item.is-wrong .ans-hint{display:block}
+
+/* Footer Score Panel */
+.footer-actions{
+  background:var(--card);border:2px solid var(--ink);border-radius:16px;
+  box-shadow:4px 5px 0 var(--ink);
+  padding:18px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.footer-actions.graded-high{background:var(--ok-bg);border-color:var(--ok);box-shadow:4px 5px 0 var(--ok)}
+.footer-actions.graded-mid{background:#fff4ce}
+.score-box{font-size:22px;font-weight:900;letter-spacing:-.02em}
+.score-detail{font-size:15.5px;color:var(--muted);font-weight:600;margin-top:2px}
+
+footer.site-ftr{margin-top:26px;padding-top:14px;border-top:2px solid var(--ink);font-size:14.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media(max-width:780px){
+  .hero{grid-template-columns:1fr}
+  .hero-art{display:none}
+  .id-panel,.opts{grid-template-columns:1fr}
+}
+@media print{
+  .ctrl-bar,.audio-box,.full-audio,.hdr-tools,.footer-actions button{display:none !important}
+  body{background:#fff;font-size:12pt}
+  .hero,.part-card,.id-panel,.footer-actions{box-shadow:none}
+  .part-card{break-inside:avoid}
+}
+</style>
+</head>
+<body class="bilingual">
+<div class="wrap">
+
+  <!-- Top Brand Header -->
+  <header class="site-hdr">
+    <div class="brand">
+      <div class="logo">U7</div>
+      <div>
+        Português SG3 · Compreensão Oral
+        <span class="brand-sub">Escola Luso-Chinesa Técnico-Profissional <span class="zh">· 中葡職業技術學校</span></span>
+      </div>
+    </div>
+    <div class="hdr-tools">
+      <button type="button" class="cbtn" id="btn-zh" aria-pressed="true">中文支援</button>
+      <button type="button" class="cbtn" id="btn-transcript" aria-pressed="false">Transcrição <span class="zh">原文</span></button>
+      <button type="button" class="cbtn" id="btn-solutions" aria-pressed="false">Soluções <span class="zh">答案</span></button>
+    </div>
+  </header>
+
+  <!-- SG1-Style Comic Hero -->
+  <section class="hero">
+    <div>
+      <span class="eyebrow">SG3 · UNIDADE 7 · 2026/2027</span>
+      <h1>Teste de Compreensão Oral — <em>Sigam as instruções!</em></h1>
+      <p class="hero-sub">
+        Ouve cada gravação duas vezes, em ritmo lento de Português Europeu, e responde às quatro partes.
+        <span class="zh-block" style="color:#fff3c5;">初三葡語第七單元聽力測驗：每段慢速歐洲葡語錄音播放兩次，共四部分。</span>
+      </p>
+      <div class="hero-meta">
+        <span class="hero-tag">PT-PT · -18% LENTO</span>
+        <span class="hero-tag">4 PARTES · 21 ITENS</span>
+        <span class="hero-tag">TOTAL: 100 PONTOS</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <!-- Clean Comic-Style Macau + Audio Vector Illustration (zero emoji) -->
+      <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- Floating background shapes -->
+        <rect x="26" y="18" width="268" height="184" rx="18" fill="#fff8e9" stroke="#26213e" stroke-width="3.5"/>
+        <!-- Sunburst & sky -->
+        <rect x="38" y="30" width="244" height="114" rx="11" fill="#88dad9" stroke="#26213e" stroke-width="2.5"/>
+        <circle cx="242" cy="60" r="20" fill="#ffdd61" stroke="#26213e" stroke-width="2.5"/>
+        <!-- Stylized Ruins of St. Paul's Facade -->
+        <polygon points="104,144 104,78 134,54 164,78 164,144" fill="#ffc8a2" stroke="#26213e" stroke-width="2.8"/>
+        <rect x="94" y="96" width="80" height="48" fill="#ffe7c2" stroke="#26213e" stroke-width="2.5"/>
+        <!-- Arches -->
+        <path d="M124 144 V118 A10 10 0 0 1 144 118 V144 Z" fill="#563eb1" stroke="#26213e" stroke-width="2.2"/>
+        <rect x="103" y="112" width="13" height="20" rx="6" fill="#fffdf6" stroke="#26213e" stroke-width="2"/>
+        <rect x="152" y="112" width="13" height="20" rx="6" fill="#fffdf6" stroke="#26213e" stroke-width="2"/>
+        <circle cx="134" cy="79" r="7" fill="#ffdd61" stroke="#26213e" stroke-width="2"/>
+        <!-- Sound waves -->
+        <path d="M196 86 Q206 100 196 114" fill="none" stroke="#26213e" stroke-width="3" stroke-linecap="round"/>
+        <path d="M208 78 Q223 100 208 122" fill="none" stroke="#26213e" stroke-width="3" stroke-linecap="round"/>
+        <path d="M220 70 Q240 100 220 130" fill="none" stroke="#563eb1" stroke-width="3" stroke-linecap="round"/>
+        <!-- Bottom caption strip -->
+        <rect x="38" y="154" width="152" height="34" rx="8" fill="#ffdd61" stroke="#26213e" stroke-width="2.5"/>
+        <text x="114" y="176" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="16" fill="#26213e">Macau · Áudio</text>
+        <rect x="200" y="154" width="82" height="34" rx="8" fill="#ffa8c0" stroke="#26213e" stroke-width="2.5"/>
+        <text x="241" y="176" text-anchor="middle" font-family="Courier New,monospace" font-weight="800" font-size="15" fill="#26213e">100 PTS</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Sticky Classroom Control Bar -->
+  <div class="ctrl-bar">
+    <div class="ctrl-group">
+      <span class="ctrl-lbl">Velocidade <span class="zh">語速</span>:</span>
+      <button type="button" class="cbtn speed-btn" data-rate="0.85">0.85× Mais lento</button>
+      <button type="button" class="cbtn speed-btn active" data-rate="1.0">1.0× Lento</button>
+      <button type="button" class="cbtn speed-btn" data-rate="1.15">1.15×</button>
+    </div>
+    <div class="ctrl-group">
+      <span class="pill-stat" id="progress-pill">Progresso: 0 / 21</span>
+    </div>
+    <div class="prog-strip" aria-hidden="true"><i id="prog-fill"></i></div>
+  </div>
+
+  <!-- Full Exam One-Click Track -->
+  <div class="full-audio">
+    <div class="full-audio-info">
+      <strong>Áudio Completo do Teste <span class="zh">· 完整測驗音檔</span></strong>
+      <span>Reproduz as 4 partes duas vezes com pausas automáticas (14m 30s). <span class="zh">自動播放四部分各兩次。</span></span>
+    </div>
+    <audio id="audio-completo" controls preload="metadata" src="audio/teste-completo.mp3"></audio>
+  </div>
+
+  <!-- Student Info -->
+  <div class="id-panel">
+    <label>Nome <span class="zh">姓名</span><input type="text" placeholder="Escreve o teu nome..."></label>
+    <label>Turma <span class="zh">班別</span><input type="text" value="SG3 " placeholder="SG3C"></label>
+    <label>N.º <span class="zh">班內號</span><input type="text" placeholder="Ex.: 12"></label>
+  </div>
+
+  <!-- ==================== PARTE I ==================== -->
+  <section class="part-card t1" id="sec-p1">
+    <div class="part-top">
+      <div class="part-title-group">
+        <div class="part-num">01</div>
+        <h2>Parte I — Avisos e frases curtas</h2>
+      </div>
+      <span class="pts-stamp">20 PTS · 5 × 4</span>
+    </div>
+    <div class="part-body">
+      <p class="instr">Ouve cinco frases curtas e escolhe a opção correta (<strong>a</strong>, <strong>b</strong> ou <strong>c</strong>). <span class="zh">聽五句短語，選出正確答案。</span></p>
+
+      <div class="audio-box">
+        <div class="audio-row">
+          <audio id="audio-p1" controls preload="metadata" src="audio/parte1.mp3"></audio>
+          <button type="button" class="cbtn dark" onclick="playTwice('audio-p1','status-p1')">Reproduzir 2× (pausa 8s)</button>
+          <button type="button" class="cbtn" onclick="rewind('audio-p1',5)">-5s</button>
+        </div>
+        <div class="audio-status" id="status-p1"></div>
+      </div>
+
+      <div class="transcript">
+        <h4>Transcrição — Parte I</h4>
+        <p><strong>Exemplo:</strong> <span class="spk spk-m">Duarte</span> Atenção! O semáforo está vermelho. Não atravesses a rua agora!</p>
+        <p><strong>1.</strong> <span class="spk spk-f">Raquel</span> Desculpe, senhora. Siga sempre em frente pela Rua de São Paulo. As Ruínas de São Paulo ficam logo ali.</p>
+        <p><strong>2.</strong> <span class="spk spk-m">Duarte</span> Meninos, não corram no passeio! Fiquem todos juntos, por favor.</p>
+        <p><strong>3.</strong> <span class="spk spk-f">Raquel</span> Atenção, passageiros da Linha Verde! Próxima paragem: Lago Nam Van. Preparem-se para sair.</p>
+        <p><strong>4.</strong> <span class="spk spk-m">Duarte</span> Visite o Museu de Macau hoje! Traga a sua família e descubra a história da cidade!</p>
+        <p><strong>5.</strong> <span class="spk spk-f">Raquel</span> Tiago, não estejas triste! Vem connosco à Praia de Hac Sá no domingo!</p>
+      </div>
+
+      <div class="example-box">
+        <div class="example-inner">
+          <span class="ex-tag">Exemplo</span>
+          Onde está a pessoa? &nbsp;<strong>a) Na passadeira.</strong> &nbsp;|&nbsp; b) No restaurante. &nbsp;|&nbsp; c) Na biblioteca.
+        </div>
+      </div>
+
+      <div class="q-item" data-q="p1_1" data-ans="b" data-pts="4">
+        <div class="q-prompt">1. O que faz esta pessoa?</div>
+        <div class="opts">
+          <label class="opt-label"><input type="radio" name="p1_1" value="a"> a) Compra um bilhete.</label>
+          <label class="opt-label"><input type="radio" name="p1_1" value="b"> b) Indica o caminho.</label>
+          <label class="opt-label"><input type="radio" name="p1_1" value="c"> c) Pede comida.</label>
+        </div>
+        <div class="ans-hint">Solução: b) Indica o caminho.</div>
+      </div>
+
+      <div class="q-item" data-q="p1_2" data-ans="a" data-pts="4">
+        <div class="q-prompt">2. Onde estão os meninos?</div>
+        <div class="opts">
+          <label class="opt-label"><input type="radio" name="p1_2" value="a"> a) Na rua.</label>
+          <label class="opt-label"><input type="radio" name="p1_2" value="b"> b) Na cama.</label>
+          <label class="opt-label"><input type="radio" name="p1_2" value="c"> c) Na piscina.</label>
+        </div>
+        <div class="ans-hint">Solução: a) Na rua.</div>
+      </div>
+
+      <div class="q-item" data-q="p1_3" data-ans="c" data-pts="4">
+        <div class="q-prompt">3. Onde se ouve este aviso?</div>
+        <div class="opts">
+          <label class="opt-label"><input type="radio" name="p1_3" value="a"> a) No supermercado.</label>
+          <label class="opt-label"><input type="radio" name="p1_3" value="b"> b) No hospital.</label>
+          <label class="opt-label"><input type="radio" name="p1_3" value="c"> c) No autocarro.</label>
+        </div>
+        <div class="ans-hint">Solução: c) No autocarro.</div>
+      </div>
+
+      <div class="q-item" data-q="p1_4" data-ans="a" data-pts="4">
+        <div class="q-prompt">4. O que é esta mensagem?</div>
+        <div class="opts">
+          <label class="opt-label"><input type="radio" name="p1_4" value="a"> a) Um anúncio.</label>
+          <label class="opt-label"><input type="radio" name="p1_4" value="b"> b) Uma receita.</label>
+          <label class="opt-label"><input type="radio" name="p1_4" value="c"> c) Uma aula de matemática.</label>
+        </div>
+        <div class="ans-hint">Solução: a) Um anúncio.</div>
+      </div>
+
+      <div class="q-item" data-q="p1_5" data-ans="b" data-pts="4">
+        <div class="q-prompt">5. O que faz a amiga do Tiago?</div>
+        <div class="opts">
+          <label class="opt-label"><input type="radio" name="p1_5" value="a"> a) Pede dinheiro.</label>
+          <label class="opt-label"><input type="radio" name="p1_5" value="b"> b) Dá um conselho e faz um convite.</label>
+          <label class="opt-label"><input type="radio" name="p1_5" value="c"> c) Pergunta as horas.</label>
+        </div>
+        <div class="ans-hint">Solução: b) Dá um conselho e faz um convite.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PARTE II ==================== -->
+  <section class="part-card t2" id="sec-p2">
+    <div class="part-top">
+      <div class="part-title-group">
+        <div class="part-num">02</div>
+        <h2>Parte II — Como chego lá? (Direções em Macau)</h2>
+      </div>
+      <span class="pts-stamp">25 PTS · 5 × 5</span>
+    </div>
+    <div class="part-body">
+      <p class="instr">Ouve a conversa entre um turista e uma moradora de Macau. Olha para o mapa simplificado e escolhe a opção correta. <span class="zh">聽對話，看簡化地圖並選出正確答案。</span></p>
+
+      <div class="audio-box">
+        <div class="audio-row">
+          <audio id="audio-p2" controls preload="metadata" src="audio/parte2.mp3"></audio>
+          <button type="button" class="cbtn dark" onclick="playTwice('audio-p2','status-p2')">Reproduzir 2× (pausa 8s)</button>
+          <button type="button" class="cbtn" onclick="rewind('audio-p2',5)">-5s</button>
+        </div>
+        <div class="audio-status" id="status-p2"></div>
+      </div>
+
+      <!-- Macau Schematic Map in SG1 Comic Ink Style -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 820 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa simplificado do centro histórico de Macau">
+          <rect x="2" y="2" width="816" height="306" rx="12" fill="#fff8e9" stroke="#26213e" stroke-width="2.5"/>
+          <!-- Avenida de Almeida Ribeiro -->
+          <rect x="18" y="212" width="784" height="34" fill="#d9d2c0" stroke="#26213e" stroke-width="2"/>
+          <line x1="20" y1="229" x2="800" y2="229" stroke="#26213e" stroke-width="2" stroke-dasharray="10,8"/>
+          <rect x="570" y="216" width="218" height="26" rx="6" fill="#fffdf6" stroke="#26213e" stroke-width="1.8"/>
+          <text x="679" y="233" text-anchor="middle" font-size="13" font-weight="800" fill="#26213e">Avenida de Almeida Ribeiro</text>
+          <!-- Passadeira -->
+          <g fill="#ffdd61" stroke="#26213e" stroke-width="1.4">
+            <rect x="334" y="215" width="8" height="28"/>
+            <rect x="347" y="215" width="8" height="28"/>
+            <rect x="360" y="215" width="8" height="28"/>
+            <rect x="373" y="215" width="8" height="28"/>
+          </g>
+          <text x="252" y="261" font-size="12" font-weight="800" fill="#26213e">Passadeira</text>
+
+          <!-- Edifício do IAM -->
+          <rect x="272" y="264" width="176" height="36" rx="9" fill="#88dad9" stroke="#26213e" stroke-width="2.2"/>
+          <text x="360" y="287" text-anchor="middle" font-size="13.5" font-weight="800" fill="#26213e">Edifício do IAM</text>
+          <rect x="188" y="269" width="74" height="26" rx="13" fill="#ffdd61" stroke="#26213e" stroke-width="2"/>
+          <text x="225" y="286" text-anchor="middle" font-family="Courier New,monospace" font-size="12" font-weight="900" fill="#26213e">INÍCIO</text>
+
+          <!-- Vertical route -->
+          <rect x="345" y="54" width="30" height="158" fill="#e9e2d0" stroke="#26213e" stroke-width="2"/>
+          <line x1="360" y1="62" x2="360" y2="206" stroke="#563eb1" stroke-width="3" stroke-dasharray="6,6"/>
+
+          <!-- Largo do Senado -->
+          <rect x="282" y="152" width="156" height="44" rx="9" fill="#ffdd61" stroke="#26213e" stroke-width="2.2"/>
+          <text x="360" y="179" text-anchor="middle" font-size="13.5" font-weight="800" fill="#26213e">Largo do Senado</text>
+
+          <!-- Edifício dos Correios -->
+          <rect x="462" y="155" width="172" height="38" rx="9" fill="#ffc8a2" stroke="#26213e" stroke-width="2.2"/>
+          <text x="548" y="179" text-anchor="middle" font-size="13" font-weight="800" fill="#26213e">Edifício dos Correios</text>
+
+          <!-- Igreja de São Domingos -->
+          <rect x="262" y="96" width="196" height="36" rx="9" fill="#dfd0ff" stroke="#26213e" stroke-width="2.2"/>
+          <text x="360" y="119" text-anchor="middle" font-size="13" font-weight="800" fill="#26213e">Igreja de São Domingos</text>
+
+          <!-- Street labels -->
+          <text x="386" y="83" font-size="12" font-weight="800" fill="#26213e">Rua de S. Domingos → Rua da Palha → Rua de S. Paulo</text>
+
+          <!-- Ruínas de São Paulo -->
+          <rect x="268" y="16" width="184" height="42" rx="9" fill="#bbec80" stroke="#26213e" stroke-width="2.5"/>
+          <text x="360" y="42" text-anchor="middle" font-size="14" font-weight="900" fill="#26213e">Ruínas de São Paulo</text>
+
+          <!-- Fortaleza do Monte -->
+          <rect x="480" y="15" width="218" height="44" rx="9" fill="#ffa8c0" stroke="#26213e" stroke-width="2.2"/>
+          <text x="589" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#26213e">Fortaleza do Monte</text>
+          <text x="589" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#26213e">(e Museu de Macau)</text>
+        </svg>
+        <div class="diagram-caption">Mapa simplificado do centro histórico de Macau (sem escala) <span class="zh">· 澳門歷史城區簡化示意圖</span></div>
+      </div>
+
+      <div class="transcript">
+        <h4>Transcrição — Parte II</h4>
+        <p><span class="spk spk-m">Turista</span> Bom dia, desculpe! Pode ajudar-me, por favor?</p>
+        <p><span class="spk spk-f">Moradora</span> Bom dia! Claro, diga.</p>
+        <p><span class="spk spk-m">Turista</span> Estou aqui em frente ao Edifício do IAM. Como chego às Ruínas de São Paulo?</p>
+        <p><span class="spk spk-f">Moradora</span> É muito fácil! Primeiro, atravesse a Avenida de Almeida Ribeiro na passadeira.</p>
+        <p><span class="spk spk-m">Turista</span> Certo, atravesso a avenida na passadeira. E depois?</p>
+        <p><span class="spk spk-f">Moradora</span> Depois, entre no Largo do Senado. O Edifício dos Correios fica logo ao lado do largo.</p>
+        <p><span class="spk spk-m">Turista</span> Muito bem. E continuo sempre em frente?</p>
+        <p><span class="spk spk-f">Moradora</span> Sim! Siga sempre em frente pelo Largo do Senado até à Igreja de São Domingos.</p>
+        <p><span class="spk spk-m">Turista</span> E depois da igreja?</p>
+        <p><span class="spk spk-f">Moradora</span> Continue pela Rua de São Domingos, depois pela Rua da Palha e pela Rua de São Paulo. Vai ver logo as Ruínas de São Paulo!</p>
+        <p><span class="spk spk-m">Turista</span> Ótimo! E a Fortaleza do Monte fica longe?</p>
+        <p><span class="spk spk-f">Moradora</span> Não, nada longe! A Fortaleza do Monte fica mesmo ao lado das Ruínas de São Paulo.</p>
+        <p><span class="spk spk-m">Turista</span> Muito obrigado pela ajuda! Bom dia!</p>
+        <p><span class="spk spk-f">Moradora</span> De nada! Bom passeio!</p>
+      </div>
+
+      <div class="example-box">
+        <div class="example-inner">
+          <span class="ex-tag">Exemplo</span>
+          Onde está o turista no início da conversa? &nbsp;<strong>a) Em frente ao Edifício do IAM.</strong> &nbsp;|&nbsp; b) Na Taipa. &nbsp;|&nbsp; c) No Hotel Lisboa.
+        </div>
+      </div>
+
+      <div class="q-item" data-q="p2_1" data-ans="b" data-pts="5">
+        <div class="q-prompt">1. Para onde quer ir o turista?</div>
+        <div class="opts">
+          <label class="opt-label"><input type="radio" name="p2_1" value="a"> a) À Torre de Macau.</label>
+          <label class="opt-label"><input type="radio" name="p2_1" value="b"> b) Às Ruínas de São Paulo.</label>
+          <label class="opt-label"><input type="radio" name="p2_1" value="c"> c) Ao Templo de A-Má.</label>
+        </div>
+        <div class="ans-hint">Solução: b) Às Ruínas de São Paulo.</div>
+      </div>
+
+      <div class="q-item" data-q="p2_2" data-ans="c" data-pts="5">
+        <div class="q-prompt">2. Primeiro, o que faz o turista na Avenida de Almeida Ribeiro?</div>
+        <div class="opts">
+          <label class="opt-label"><input type="radio" name="p2_2" value="a"> a) Apanha um táxi.</label>
+          <label class="opt-label"><input type="radio" name="p2_2" value="b"> b) Compra água.</label>
+          <label class="opt-label"><input type="radio" name="p2_2" value="c"> c) Atravessa a avenida na passadeira.</label>
+        </div>
+        <div class="ans-hint">Solução: c) Atravessa a avenida na passadeira.</div>
+      </div>
+
+      <div class="q-item" data-q="p2_3" data-ans="a" data-pts="5">
+        <div class="q-prompt">3. Que edifício fica logo ao lado do Largo do Senado?</div>
+        <div class="opts">
+          <label class="opt-label"><input type="radio" name="p2_3" value="a"> a) O Edifício dos Correios.</label>
+          <label class="opt-label"><input type="radio" name="p2_3" value="b"> b) O Hotel Lisboa.</label>
+          <label class="opt-label"><input type="radio" name="p2_3" value="c"> c) O Farol da Guia.</label>
+        </div>
+        <div class="ans-hint">Solução: a) O Edifício dos Correios.</div>
+      </div>
+
+      <div class="q-item" data-q="p2_4" data-ans="b" data-pts="5">
+        <div class="q-prompt">4. Seguindo em frente pelo Largo do Senado, a que monumento chega primeiro?</div>
+        <div class="opts">
+          <label class="opt-label"><input type="radio" name="p2_4" value="a"> a) Ao Lago Nam Van.</label>
+          <label class="opt-label"><input type="radio" name="p2_4" value="b"> b) À Igreja de São Domingos.</label>
+          <label class="opt-label"><input type="radio" name="p2_4" value="c"> c) À Praia de Hac Sá.</label>
+        </div>
+        <div class="ans-hint">Solução: b) À Igreja de São Domingos.</div>
+      </div>
+
+      <div class="q-item" data-q="p2_5" data-ans="a" data-pts="5">
+        <div class="q-prompt">5. O que fica mesmo ao lado das Ruínas de São Paulo?</div>
+        <div class="opts">
+          <label class="opt-label"><input type="radio" name="p2_5" value="a"> a) A Fortaleza do Monte.</label>
+          <label class="opt-label"><input type="radio" name="p2_5" value="b"> b) A Rua da Felicidade.</label>
+          <label class="opt-label"><input type="radio" name="p2_5" value="c"> c) A Avenida da Praia Grande.</label>
+        </div>
+        <div class="ans-hint">Solução: a) A Fortaleza do Monte.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PARTE III ==================== -->
+  <section class="part-card t3" id="sec-p3">
+    <div class="part-top">
+      <div class="part-title-group">
+        <div class="part-num">03</div>
+        <h2>Parte III — Vamos à Taipa! (Verdadeiro ou Falso)</h2>
+      </div>
+      <span class="pts-stamp">30 PTS · 6 × 5</span>
+    </div>
+    <div class="part-body">
+      <p class="instr">Ouve a conversa entre a Inês e o Pedro. Marca <strong>V</strong> (Verdadeiro) ou <strong>F</strong> (Falso). <span class="zh">聽對話，判斷對 V 或錯 F。</span></p>
+
+      <div class="audio-box">
+        <div class="audio-row">
+          <audio id="audio-p3" controls preload="metadata" src="audio/parte3.mp3"></audio>
+          <button type="button" class="cbtn dark" onclick="playTwice('audio-p3','status-p3')">Reproduzir 2× (pausa 8s)</button>
+          <button type="button" class="cbtn" onclick="rewind('audio-p3',5)">-5s</button>
+        </div>
+        <div class="audio-status" id="status-p3"></div>
+      </div>
+
+      <!-- Fictional Bus Lines Diagram (SG1 Comic Ink Style) -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 760 124" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema fictício de linhas de autocarro">
+          <rect x="2" y="2" width="756" height="120" rx="11" fill="#fff8e9" stroke="#26213e" stroke-width="2.2"/>
+          <line x1="60" y1="50" x2="380" y2="50" stroke="#563eb1" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="60" cy="50" r="9.5" fill="#fffdf6" stroke="#26213e" stroke-width="3"/>
+          <circle cx="220" cy="50" r="9.5" fill="#fffdf6" stroke="#26213e" stroke-width="3"/>
+          <circle cx="380" cy="50" r="12" fill="#ffdd61" stroke="#26213e" stroke-width="3.2"/>
+          <line x1="380" y1="50" x2="700" y2="50" stroke="#2b6b2f" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="540" cy="50" r="9.5" fill="#fffdf6" stroke="#26213e" stroke-width="3"/>
+          <circle cx="700" cy="50" r="10.5" fill="#bbec80" stroke="#26213e" stroke-width="3"/>
+          <text x="60" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#26213e">Partida</text>
+          <text x="220" y="82" text-anchor="middle" font-size="12.5" font-weight="600" fill="#4c4663">1.ª paragem</text>
+          <text x="380" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#26213e">2.ª paragem (Mudar)</text>
+          <text x="540" y="82" text-anchor="middle" font-size="12.5" font-weight="600" fill="#4c4663">3.ª paragem</text>
+          <text x="700" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#26213e">Taipa</text>
+          <rect x="150" y="10" width="100" height="24" rx="12" fill="#88dad9" stroke="#26213e" stroke-width="2"/>
+          <text x="200" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="#26213e">Linha Azul</text>
+          <rect x="510" y="10" width="106" height="24" rx="12" fill="#bbec80" stroke="#26213e" stroke-width="2"/>
+          <text x="563" y="26" text-anchor="middle" font-size="12" font-weight="800" fill="#26213e">Linha Verde</text>
+          <text x="380" y="110" text-anchor="middle" font-size="11.5" font-style="italic" fill="#4c4663">* Mapa fictício criado apenas para este exercício (虛構路線，僅供練習使用)</text>
+        </svg>
+      </div>
+
+      <div class="transcript">
+        <h4>Transcrição — Parte III</h4>
+        <p><span class="spk spk-f">Inês</span> Olá, Pedro! Não queres vir connosco à Taipa no sábado à tarde?</p>
+        <p><span class="spk spk-m">Pedro</span> Olá, Inês! Boa ideia! Eu não tenho nada para fazer no sábado. Não está ninguém em casa.</p>
+        <p><span class="spk spk-f">Inês</span> Ótimo! Então não vás sem mim! Vamos juntos.</p>
+        <p><span class="spk spk-m">Pedro</span> O João também vem?</p>
+        <p><span class="spk spk-f">Inês</span> Não, o João fica em casa com a família. Vamos só nós os dois.</p>
+        <p><span class="spk spk-m">Pedro</span> Está bem. Onde é o ponto de encontro?</p>
+        <p><span class="spk spk-f">Inês</span> Encontra-me em frente ao Largo do Senado, às duas horas.</p>
+        <p><span class="spk spk-m">Pedro</span> Combinado! E como vamos para a Taipa?</p>
+        <p><span class="spk spk-f">Inês</span> Olha, primeiro apanhamos o autocarro da Linha Azul. Depois, saímos na segunda paragem e mudamos para a Linha Verde.</p>
+        <p><span class="spk spk-m">Pedro</span> Linha Azul, segunda paragem, e mudamos para a Linha Verde. Fácil! Preciso de levar alguma coisa?</p>
+        <p><span class="spk spk-f">Inês</span> Sim, por favor! Traz-me uma garrafa de água e dá-me o mapa quando chegares.</p>
+        <p><span class="spk spk-m">Pedro</span> Está tudo combinado! Até sábado, Inês!</p>
+        <p><span class="spk spk-f">Inês</span> Até sábado, Pedro!</p>
+      </div>
+
+      <div class="example-box">
+        <div class="example-inner">
+          <span class="ex-tag">Exemplo</span>
+          A Inês e o Pedro vão à Taipa no sábado à tarde. &nbsp;<strong>V (Verdadeiro)</strong>
+        </div>
+      </div>
+
+      <div class="q-item" data-q="p3_1" data-ans="F" data-pts="5">
+        <div class="vf-row">
+          <span class="vf-text">1. O Pedro tem muitas coisas para fazer no sábado.</span>
+          <div class="vf-btns">
+            <label class="opt-label"><input type="radio" name="p3_1" value="V"> V</label>
+            <label class="opt-label"><input type="radio" name="p3_1" value="F"> F</label>
+          </div>
+        </div>
+        <div class="ans-hint">Solução: F (Ele não tem nada para fazer no sábado.)</div>
+      </div>
+
+      <div class="q-item" data-q="p3_2" data-ans="F" data-pts="5">
+        <div class="vf-row">
+          <span class="vf-text">2. O João também vai à Taipa com eles.</span>
+          <div class="vf-btns">
+            <label class="opt-label"><input type="radio" name="p3_2" value="V"> V</label>
+            <label class="opt-label"><input type="radio" name="p3_2" value="F"> F</label>
+          </div>
+        </div>
+        <div class="ans-hint">Solução: F (O João fica em casa com a família.)</div>
+      </div>
+
+      <div class="q-item" data-q="p3_3" data-ans="V" data-pts="5">
+        <div class="vf-row">
+          <span class="vf-text">3. O ponto de encontro é em frente ao Largo do Senado, às duas horas.</span>
+          <div class="vf-btns">
+            <label class="opt-label"><input type="radio" name="p3_3" value="V"> V</label>
+            <label class="opt-label"><input type="radio" name="p3_3" value="F"> F</label>
+          </div>
+        </div>
+        <div class="ans-hint">Solução: V</div>
+      </div>
+
+      <div class="q-item" data-q="p3_4" data-ans="V" data-pts="5">
+        <div class="vf-row">
+          <span class="vf-text">4. Primeiro, eles apanham o autocarro da Linha Azul.</span>
+          <div class="vf-btns">
+            <label class="opt-label"><input type="radio" name="p3_4" value="V"> V</label>
+            <label class="opt-label"><input type="radio" name="p3_4" value="F"> F</label>
+          </div>
+        </div>
+        <div class="ans-hint">Solução: V</div>
+      </div>
+
+      <div class="q-item" data-q="p3_5" data-ans="F" data-pts="5">
+        <div class="vf-row">
+          <span class="vf-text">5. Eles mudam para a Linha Verde na terceira paragem.</span>
+          <div class="vf-btns">
+            <label class="opt-label"><input type="radio" name="p3_5" value="V"> V</label>
+            <label class="opt-label"><input type="radio" name="p3_5" value="F"> F</label>
+          </div>
+        </div>
+        <div class="ans-hint">Solução: F (Mudam na segunda paragem.)</div>
+      </div>
+
+      <div class="q-item" data-q="p3_6" data-ans="V" data-pts="5">
+        <div class="vf-row">
+          <span class="vf-text">6. A Inês pede ao Pedro uma garrafa de água e o mapa.</span>
+          <div class="vf-btns">
+            <label class="opt-label"><input type="radio" name="p3_6" value="V"> V</label>
+            <label class="opt-label"><input type="radio" name="p3_6" value="F"> F</label>
+          </div>
+        </div>
+        <div class="ans-hint">Solução: V</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PARTE IV ==================== -->
+  <section class="part-card t4" id="sec-p4">
+    <div class="part-top">
+      <div class="part-title-group">
+        <div class="part-num">04</div>
+        <h2>Parte IV — Conselhos antes do passeio</h2>
+      </div>
+      <span class="pts-stamp">25 PTS · 5 × 5</span>
+    </div>
+    <div class="part-body">
+      <p class="instr">Ouve a professora e completa cada frase com uma palavra da caixa. Há uma palavra a mais. <span class="zh">聽老師叮嚀，從詞框選詞填空，多一個干擾詞。</span></p>
+
+      <div class="audio-box">
+        <div class="audio-row">
+          <audio id="audio-p4" controls preload="metadata" src="audio/parte4.mp3"></audio>
+          <button type="button" class="cbtn dark" onclick="playTwice('audio-p4','status-p4')">Reproduzir 2× (pausa 8s)</button>
+          <button type="button" class="cbtn" onclick="rewind('audio-p4',5)">-5s</button>
+        </div>
+        <div class="audio-status" id="status-p4"></div>
+      </div>
+
+      <div class="transcript">
+        <h4>Transcrição — Parte IV</h4>
+        <p><span class="spk spk-f">Professora</span> Bom dia, turma! Antes do nosso passeio por Macau, sigam estas instruções com atenção.</p>
+        <p><strong>Exemplo:</strong> <u>Tragam</u> um chapéu e água, porque faz calor.</p>
+        <p><strong>1.</strong> <u>Sejam</u> pontuais! O autocarro sai às nove horas.</p>
+        <p><strong>2.</strong> Durante a visita, <u>ouçam</u> sempre o guia com atenção.</p>
+        <p><strong>3.</strong> Fiquem em grupo e não deixem <u>ninguém</u> para trás.</p>
+        <p><strong>4.</strong> Na rua, atravessem sempre na <u>passadeira</u> e olhem para o semáforo.</p>
+        <p><strong>5.</strong> Se tiverem algum problema, falem <u>comigo</u> logo! Bom passeio a todos!</p>
+      </div>
+
+      <div class="word-bank">
+        <span class="ctrl-lbl" style="color:var(--ink);">Caixa de palavras <span class="zh">詞框</span>:</span>
+        <span class="wb-chip used-ex">Tragam</span>
+        <span class="wb-chip">Sejam</span>
+        <span class="wb-chip">ouçam</span>
+        <span class="wb-chip">ninguém</span>
+        <span class="wb-chip">passadeira</span>
+        <span class="wb-chip">comigo</span>
+        <span class="wb-chip">bilhete</span>
+      </div>
+
+      <div class="example-box">
+        <div class="example-inner">
+          <span class="ex-tag">Exemplo</span>
+          <strong>Tragam</strong> um chapéu e água, porque faz calor.
+        </div>
+      </div>
+
+      <div class="q-item" data-q="p4_1" data-ans="Sejam" data-pts="5">
+        <div class="q-prompt">
+          1.
+          <select class="blank-select" name="p4_1">
+            <option value="">— escolhe —</option>
+            <option value="Sejam">Sejam</option>
+            <option value="ouçam">ouçam</option>
+            <option value="ninguém">ninguém</option>
+            <option value="passadeira">passadeira</option>
+            <option value="comigo">comigo</option>
+            <option value="bilhete">bilhete</option>
+          </select>
+          pontuais! O autocarro sai às nove horas.
+        </div>
+        <div class="ans-hint">Solução: Sejam</div>
+      </div>
+
+      <div class="q-item" data-q="p4_2" data-ans="ouçam" data-pts="5">
+        <div class="q-prompt">
+          2. Durante a visita,
+          <select class="blank-select" name="p4_2">
+            <option value="">— escolhe —</option>
+            <option value="Sejam">Sejam</option>
+            <option value="ouçam">ouçam</option>
+            <option value="ninguém">ninguém</option>
+            <option value="passadeira">passadeira</option>
+            <option value="comigo">comigo</option>
+            <option value="bilhete">bilhete</option>
+          </select>
+          sempre o guia com atenção.
+        </div>
+        <div class="ans-hint">Solução: ouçam</div>
+      </div>
+
+      <div class="q-item" data-q="p4_3" data-ans="ninguém" data-pts="5">
+        <div class="q-prompt">
+          3. Fiquem em grupo e não deixem
+          <select class="blank-select" name="p4_3">
+            <option value="">— escolhe —</option>
+            <option value="Sejam">Sejam</option>
+            <option value="ouçam">ouçam</option>
+            <option value="ninguém">ninguém</option>
+            <option value="passadeira">passadeira</option>
+            <option value="comigo">comigo</option>
+            <option value="bilhete">bilhete</option>
+          </select>
+          para trás.
+        </div>
+        <div class="ans-hint">Solução: ninguém</div>
+      </div>
+
+      <div class="q-item" data-q="p4_4" data-ans="passadeira" data-pts="5">
+        <div class="q-prompt">
+          4. Na rua, atravessem sempre na
+          <select class="blank-select" name="p4_4">
+            <option value="">— escolhe —</option>
+            <option value="Sejam">Sejam</option>
+            <option value="ouçam">ouçam</option>
+            <option value="ninguém">ninguém</option>
+            <option value="passadeira">passadeira</option>
+            <option value="comigo">comigo</option>
+            <option value="bilhete">bilhete</option>
+          </select>
+          e olhem para o semáforo.
+        </div>
+        <div class="ans-hint">Solução: passadeira</div>
+      </div>
+
+      <div class="q-item" data-q="p4_5" data-ans="comigo" data-pts="5">
+        <div class="q-prompt">
+          5. Se tiverem algum problema, falem
+          <select class="blank-select" name="p4_5">
+            <option value="">— escolhe —</option>
+            <option value="Sejam">Sejam</option>
+            <option value="ouçam">ouçam</option>
+            <option value="ninguém">ninguém</option>
+            <option value="passadeira">passadeira</option>
+            <option value="comigo">comigo</option>
+            <option value="bilhete">bilhete</option>
+          </select>
+          logo!
+        </div>
+        <div class="ans-hint">Solução: comigo</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Submit & Score -->
+  <div class="footer-actions" id="footer-box">
+    <div>
+      <div class="score-box" id="score-box">Pontuação: — / 100</div>
+      <div class="score-detail" id="score-detail">Responde a todas as perguntas e clica em «Corrigir Teste».</div>
+    </div>
+    <div class="ctrl-group">
+      <button type="button" class="cbtn primary" id="btn-grade">Corrigir Teste <span class="zh">批改計分</span></button>
+      <button type="button" class="cbtn" id="btn-reset">Limpar <span class="zh">重設</span></button>
+      <button type="button" class="cbtn" onclick="window.print()">Imprimir <span class="zh">列印</span></button>
+    </div>
+  </div>
+
+  <footer class="site-ftr">
+    <span>Português SG3 · Unidade 7 «Sigam as instruções!»</span>
+    <span>Escola Luso-Chinesa Técnico-Profissional · 2026/2027</span>
+  </footer>
+
+</div>
+
+<script>
+  const audios = Array.from(document.querySelectorAll('audio'));
+  let currentRate = 1.0;
+  let activeTimer = null;
+
+  audios.forEach(a => {
+    a.addEventListener('play', () => {
+      a.playbackRate = currentRate;
+      audios.forEach(other => {
+        if (other !== a && !other.paused) other.pause();
+      });
+    });
+  });
+
+  document.querySelectorAll('.speed-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentRate = parseFloat(btn.dataset.rate);
+      document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      audios.forEach(a => { a.playbackRate = currentRate; });
+    });
+  });
+
+  function rewind(audioId, sec) {
+    const a = document.getElementById(audioId);
+    if (!a) return;
+    a.currentTime = Math.max(0, a.currentTime - sec);
+  }
+
+  function playTwice(audioId, statusId) {
+    if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
+    document.querySelectorAll('.audio-status').forEach(el => el.textContent = '');
+    const a = document.getElementById(audioId);
+    const st = document.getElementById(statusId);
+    if (!a || !st) return;
+
+    a.onended = null;
+    a.currentTime = 0;
+    a.playbackRate = currentRate;
+    st.textContent = '1.ª audição em curso... (第 1 次播放中)';
+    a.play();
+
+    a.onended = () => {
+      let left = 8;
+      st.textContent = `Pausa antes da 2.ª audição: ${left}s... (停頓 ${left} 秒)`;
+      activeTimer = setInterval(() => {
+        left -= 1;
+        if (left > 0) {
+          st.textContent = `Pausa antes da 2.ª audição: ${left}s... (停頓 ${left} 秒)`;
+        } else {
+          clearInterval(activeTimer);
+          activeTimer = null;
+          a.onended = () => {
+            st.textContent = 'Concluído — 2 audições completas (已完成兩次播放)';
+            a.onended = null;
+          };
+          a.currentTime = 0;
+          a.playbackRate = currentRate;
+          st.textContent = '2.ª audição em curso... (第 2 次播放中)';
+          a.play();
+        }
+      }, 1000);
+    };
+  }
+
+  function updateProgress() {
+    const items = document.querySelectorAll('.q-item');
+    let done = 0;
+    items.forEach(item => {
+      const q = item.dataset.q;
+      const r = item.querySelector(`input[name="${q}"]:checked`);
+      const s = item.querySelector(`select[name="${q}"]`);
+      if ((r && r.value) || (s && s.value)) done += 1;
+    });
+    document.getElementById('progress-pill').textContent = `Progresso: ${done} / ${items.length}`;
+    document.getElementById('prog-fill').style.width = `${Math.round((done / items.length) * 100)}%`;
+  }
+  document.addEventListener('change', updateProgress);
+
+  // Bilingual toggle
+  const btnZh = document.getElementById('btn-zh');
+  btnZh.addEventListener('click', () => {
+    const on = document.body.classList.toggle('bilingual');
+    btnZh.setAttribute('aria-pressed', String(on));
+  });
+
+  // Teacher toggles
+  const btnTranscript = document.getElementById('btn-transcript');
+  btnTranscript.addEventListener('click', () => {
+    const on = document.body.classList.toggle('show-transcript');
+    btnTranscript.setAttribute('aria-pressed', String(on));
+  });
+
+  const btnSolutions = document.getElementById('btn-solutions');
+  btnSolutions.addEventListener('click', () => {
+    const on = document.body.classList.toggle('show-solutions');
+    btnSolutions.setAttribute('aria-pressed', String(on));
+  });
+
+  // Auto-grade
+  document.getElementById('btn-grade').addEventListener('click', () => {
+    let earned = 0;
+    let total = 0;
+    let answered = 0;
+    const items = document.querySelectorAll('.q-item');
+    items.forEach(item => {
+      const q = item.dataset.q;
+      const ans = item.dataset.ans;
+      const pts = parseInt(item.dataset.pts, 10);
+      total += pts;
+      item.classList.remove('is-correct', 'is-wrong');
+
+      let val = '';
+      const radio = item.querySelector(`input[name="${q}"]:checked`);
+      const sel = item.querySelector(`select[name="${q}"]`);
+      if (radio) val = radio.value;
+      else if (sel) val = sel.value;
+
+      if (val) answered += 1;
+      if (val === ans) {
+        earned += pts;
+        item.classList.add('is-correct');
+      } else {
+        item.classList.add('is-wrong');
+      }
+    });
+
+    const pct = Math.round(earned / total * 100);
+    const footer = document.getElementById('footer-box');
+    footer.classList.remove('graded-high', 'graded-mid');
+    let msg = 'Continua a praticar!';
+    if (pct >= 80) { msg = 'Excelente trabalho!'; footer.classList.add('graded-high'); }
+    else if (pct >= 50) { msg = 'Muito bem!'; footer.classList.add('graded-mid'); }
+
+    document.getElementById('score-box').textContent = `Pontuação: ${earned} / ${total} (${pct}%) — ${msg}`;
+    document.getElementById('score-detail').textContent = `Respondidas: ${answered} / ${items.length} perguntas.`;
+  });
+
+  // Reset
+  document.getElementById('btn-reset').addEventListener('click', () => {
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    document.querySelectorAll('select.blank-select').forEach(s => s.value = '');
+    document.querySelectorAll('.q-item').forEach(i => i.classList.remove('is-correct', 'is-wrong'));
+    document.getElementById('footer-box').classList.remove('graded-high', 'graded-mid');
+    document.getElementById('score-box').textContent = 'Pontuação: — / 100';
+    document.getElementById('score-detail').textContent = 'Responde a todas as perguntas e clica em «Corrigir Teste».';
+    updateProgress();
+  });
+</script>
+</body>
+</html>

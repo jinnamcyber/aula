@@ -1,6 +1,12 @@
 const AULA_SEED = [
   {
     "group": "SG3 葡語",
+    "title": "U7 聽力測驗",
+    "desc": "Teste de Compreensão Oral · 慢速自然語音",
+    "url": "https://jinnamcyber.github.io/aula/SG3/U7-Compreensao-Oral/"
+  },
+  {
+    "group": "SG3 葡語",
     "title": "U7 城市指路複習",
     "desc": "Revisão da Unidade 7",
     "url": "https://jinnamcyber.github.io/pela-cidade/revisao-u7/"
