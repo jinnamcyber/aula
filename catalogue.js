@@ -37,6 +37,12 @@ const AULA_SEED = [
   },
   {
     "group": "SG1 / M1 葡語",
+    "title": "U1–U6 聽力測驗",
+    "desc": "Teste de Compreensão Oral · 慢速自然語音",
+    "url": "https://jinnamcyber.github.io/aula/sg1/compreensao-oral-u1-6/"
+  },
+  {
+    "group": "SG1 / M1 葡語",
     "title": "U1–U8 互動教材",
     "desc": "Apresentar pessoas · 聆聽與練習",
     "url": "https://jinnamcyber.github.io/m1-u1-u8-interativo/"
