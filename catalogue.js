@@ -55,6 +55,12 @@ const AULA_SEED = [
   },
   {
     "group": "SC1 葡語",
+    "title": "Agência 99 · 偵探破案課",
+    "desc": "SC1R APOIO U2 · 互動白板與 iPad（Sala 405）",
+    "url": "https://agencia99-sc1-u2.jinnamcyber.workers.dev/"
+  },
+  {
+    "group": "SC1 葡語",
     "title": "U2 偵探破案 · 誰拿了書包？",
     "desc": "O caso da mochila · Lições 1–6",
     "url": "https://jinnamcyber.github.io/sc1-u2-caso/"
