@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="pt-PT" class="withZh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#153c81">
+<title>De «Vai!» a «Já foste?» · Transição U7 → U8</title>
+<style>
+:root{
+  --ink:#142f52;--navy:#153c81;--paper:#fffaf0;--card:#fffefa;--line:#d8d5ca;
+  --sun:#ffdb62;--u7:#15549c;--u7bg:#dfedff;--u8:#9b315f;--u8bg:#ffe3ee;
+  --ok:#17603a;--okbg:#dff3e5;--no:#8f3226;--nobg:#ffe7e1;
+  --tone:#15549c;--tint:#dfedff;
+  font-family:"Avenir Next","Segoe UI","PingFang HK","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:18px;color:var(--ink);background:var(--paper);
+}
+:root.big{font-size:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);line-height:1.45;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:"Iowan Old Style",Palatino,Georgia,"Songti TC",serif}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;user-select:none}
+button:focus-visible{outline:3px solid #d58616;outline-offset:2px}
+button:active{transform:translateY(1px)}
+.zh{display:none;color:#415b6b;font-size:.9em;font-weight:400}
+.withZh .zh{display:inline}
+.withZh .zh-block{display:block}
+.zh-block{display:none;color:#415b6b;font-size:.9em;font-weight:400;margin-top:3px}
+
+/* Top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:#fff;padding:10px 18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.badge-unit{background:var(--sun);color:var(--navy);font-weight:800;padding:3px 10px;border-radius:8px;font-size:.88rem}
+.brand b{font-size:1.15rem}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{min-height:42px;padding:4px 13px;border-radius:21px;border:1.5px solid #9ecaff;background:transparent;color:#fff;font-weight:600;font-size:.92rem}
+.tbtn[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--navy);font-weight:800}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;padding:12px 18px 0;max-width:1280px;width:100%;margin:0 auto;flex-wrap:wrap}
+.tab{flex:1 1 140px;min-height:48px;padding:7px 12px;border-radius:12px;border:2px solid transparent;background:var(--tint);color:var(--tone);font-weight:750;font-size:.94rem;display:flex;align-items:center;justify-content:center;gap:7px;text-align:center}
+.tab[aria-current=true]{background:var(--tone);color:#fff;box-shadow:inset 0 -4px var(--sun)}
+.tab[data-t="0"]{--tone:#153c81;--tint:#e5ecff}
+.tab[data-t="1"]{--tone:#15549c;--tint:#dfedff}
+.tab[data-t="2"]{--tone:#a13936;--tint:#ffe5df}
+.tab[data-t="3"]{--tone:#106675;--tint:#d8f2f2}
+.tab[data-t="4"]{--tone:#623e98;--tint:#eee5ff}
+.tab[data-t="5"]{--tone:#9b315f;--tint:#ffe3ee}
+
+/* Main slide area */
+main{flex:1;max-width:1280px;width:100%;margin:0 auto;padding:14px 18px 86px}
+.slide{display:none;background:var(--card);border:2px solid var(--ink);border-top:8px solid var(--tone);border-radius:16px;padding:20px 24px;box-shadow:0 4px 0 #142f5220}
+.slide.active{display:block}
+.slide-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+.slide-head h2{color:var(--tone);font-size:1.65rem;line-height:1.15}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:42px;padding:6px 15px;border-radius:10px;border:2px solid var(--tone);background:#fff;color:var(--tone);font-weight:750;font-size:.92rem}
+.btn.primary{background:var(--tone);color:#fff}
+
+/* Bridge cards (Slide 0) */
+.bridge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.flip{border:2px solid var(--ink);border-radius:14px;padding:14px 16px;background:#fff;cursor:pointer;transition:transform .12s}
+.flip:hover{transform:translateY(-2px)}
+.flip .row-tag{display:inline-block;font-size:.82rem;font-weight:800;padding:2px 9px;border-radius:99px;margin-bottom:6px}
+.tag-u7{background:var(--u7bg);color:var(--u7)}
+.tag-u8{background:var(--u8bg);color:var(--u8)}
+.flip .u7-txt{font-size:1.15rem;font-weight:700;color:var(--u7)}
+.flip .u8-box{margin-top:10px;padding-top:10px;border-top:1.5px dashed var(--line);display:none}
+.flip.open .u8-box{display:block}
+.flip .u8-txt{font-size:1.2rem;font-weight:800;color:var(--u8)}
+.clues{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.clue{background:#fff5d1;border:1.5px solid #c99b1c;border-radius:10px;padding:6px 13px;font-weight:750}
+
+/* Reference tables */
+.ref-table{width:100%;border-collapse:separate;border-spacing:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin-bottom:16px;background:#fff}
+.ref-table th,.ref-table td{padding:9px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:center}
+.ref-table th:last-child,.ref-table td:last-child{border-right:0}
+.ref-table tr:last-child>*{border-bottom:0}
+.ref-table thead th{background:var(--tint);color:var(--tone);font-weight:800}
+.ref-table tbody th{background:#f7f5ee;font-weight:800}
+.end-hl{color:var(--u8);font-weight:900;text-decoration:underline}
+
+/* Interactive items */
+.q-list{display:flex;flex-direction:column;gap:11px}
+.q-item{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.q-item.is-ok{border-color:var(--ok);background:var(--okbg)}
+.q-item.is-no{border-color:var(--no);background:var(--nobg)}
+.q-text{font-size:1.12rem;flex:1 1 320px}
+.q-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--tone);font-weight:800;margin-right:8px;font-size:.95rem}
+.blank-slot{display:inline-block;min-width:110px;padding:2px 10px;margin:0 4px;border-bottom:3px dotted var(--tone);text-align:center;font-weight:800;color:var(--tone);cursor:pointer;border-radius:6px 6px 0 0;background:#f8faff}
+.blank-slot.shown{background:var(--okbg);border-bottom-style:solid;border-bottom-color:var(--ok);color:var(--ok)}
+.choices{display:flex;gap:7px;flex-wrap:wrap}
+.chip{min-height:40px;padding:5px 13px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;font-weight:750;font-size:.95rem}
+.chip.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip.no{background:var(--no);border-color:var(--no);color:#fff}
+
+/* Dialogue */
+.chat{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.msg{display:flex;gap:10px;align-items:flex-start}
+.msg.b{flex-direction:row-reverse}
+.spk{min-width:68px;padding:6px 10px;border-radius:10px;text-align:center;font-weight:800;background:var(--u7bg);color:var(--u7);flex:none}
+.msg.b .spk{background:var(--u8bg);color:var(--u8)}
+.bubble{background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:10px 15px;font-size:1.1rem;max-width:82%}
+.pv{transition:background .15s;border-radius:5px;padding:0 2px}
+.show-pv .pv{background:#ffe07a;font-weight:800;color:#7a1c42;padding:1px 5px}
+.imp{color:var(--u7);font-weight:800}
+
+/* Speaking poll + U8 reveal */
+.scaffold{background:#fff6d6;border:2px solid #c99b1c;border-radius:14px;padding:14px 18px;margin-bottom:16px;font-size:1.12rem;line-height:1.6}
+.poll-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.poll-card{border:2px solid var(--ink);border-radius:14px;padding:13px 15px;background:#fff}
+.poll-card h3{font-size:1.15rem;margin-bottom:4px;color:var(--navy)}
+.poll-q{color:var(--u8);font-weight:750;margin-bottom:10px}
+.poll-btns{display:flex;gap:8px;align-items:center}
+.poll-btns button{flex:1;min-height:42px;border-radius:10px;border:1.5px solid var(--ink);font-weight:750;background:#fff}
+.poll-btns .yes{border-color:var(--ok);color:var(--ok)}
+.poll-btns .no{border-color:var(--u7);color:var(--u7)}
+.u8-door{border:2.5px dashed var(--u8);border-radius:16px;padding:18px;text-align:center;background:var(--u8bg)}
+.u8-reveal{margin-top:12px;display:none}
+.u8-reveal.open{display:block}
+.u8-reveal h3{font-size:2rem;color:var(--u8);margin-bottom:6px}
+
+/* Bottom pager */
+.pager{position:fixed;left:0;right:0;bottom:0;background:#fffdf6;border-top:2px solid var(--ink);padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:10}
+.pbtn{min-height:48px;min-width:130px;padding:6px 18px;border-radius:12px;border:2px solid var(--navy);font-weight:800;background:#fff;color:var(--navy)}
+.pbtn.next{background:var(--navy);color:#fff}
+.pbtn:disabled{opacity:.35;cursor:default}
+.step-ind{font-weight:800;color:var(--navy)}
+
+@media(max-width:760px){
+  .bridge-grid,.poll-grid{grid-template-columns:1fr}
+  .slide{padding:14px}
+  .bubble{max-width:100%}
+  .pbtn{min-width:100px;padding:6px 12px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="badge-unit">SG3 · U7 → U8</span>
+    <b>De «Vai!» a «Já foste?»</b>
+  </div>
+  <div class="tools">
+    <button class="tbtn" id="btnZh" type="button" aria-pressed="true">中文提示</button>
+    <button class="tbtn" id="btnBig" type="button" aria-pressed="false">大字 A+</button>
+    <button class="tbtn" id="btnFull" type="button">全螢幕</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Etapas da aula">
+  <button class="tab" data-t="0" aria-current="true">0 · Ponte U7→U8</button>
+  <button class="tab" data-t="1">1 · U7 ou U8?</button>
+  <button class="tab" data-t="2">2 · ir / ser</button>
+  <button class="tab" data-t="3">3 · -ar / -er / -ir</button>
+  <button class="tab" data-t="4">4 · Diálogo</button>
+  <button class="tab" data-t="5">5 · A pares → U8</button>
+</nav>
+
+<main>
+  <!-- SLIDE 0: BRIDGE -->
+  <section class="slide active" data-s="0" style="--tone:#153c81;--tint:#e5ecff">
+    <div class="slide-head">
+      <div>
+        <h2>Da instrução (U7) à experiência (U8)</h2>
+        <span class="zh-block">由 U7「叫人去／俾建議」過渡到 U8「問人去過未／講過去經歷」（點擊卡片對照）</span>
+      </div>
+      <div class="controls">
+        <button class="btn primary" type="button" onclick="flipAll(true)">全部展開 U8</button>
+        <button class="btn" type="button" onclick="flipAll(false)">收起</button>
+      </div>
+    </div>
+
+    <div class="bridge-grid" id="bridgeGrid"></div>
+
+    <div class="clues">
+      <span class="clue">ontem <span class="zh">尋日</span></span>
+      <span class="clue">no fim de semana passado <span class="zh">上個週末</span></span>
+      <span class="clue">já <span class="zh">已經</span></span>
+      <span class="clue">ainda não <span class="zh">仲未</span></span>
+      <span class="clue">nunca <span class="zh">從來未</span></span>
+    </div>
+  </section>
+
+  <!-- SLIDE 1: PARAGEM 1 -->
+  <section class="slide" data-s="1" style="--tone:#15549c;--tint:#dfedff">
+    <div class="slide-head">
+      <div>
+        <h2>Paragem 1 · Instrução ou passado?</h2>
+        <span class="zh-block">對應練習第 1 站：分辨「指令／建議（U7）」定「已經發生（U8）」</span>
+      </div>
+      <div class="controls">
+        <button class="btn primary" type="button" onclick="solveS1()">Mostrar todas</button>
+        <button class="btn" type="button" onclick="resetS1()">Limpar</button>
+      </div>
+    </div>
+    <div class="q-list" id="s1List"></div>
+  </section>
+
+  <!-- SLIDE 2: PARAGEM 2 -->
+  <section class="slide" data-s="2" style="--tone:#a13936;--tint:#ffe5df">
+    <div class="slide-head">
+      <div>
+        <h2>Paragem 2 · De «Vai!» a «Já foste?» (ir / ser)</h2>
+        <span class="zh-block">對應練習第 2 站：ir（去）同 ser（係）過去式完全同形！點擊空位或選項對答案</span>
+      </div>
+      <div class="controls">
+        <button class="btn primary" type="button" onclick="revealBlanks('s2List', true)">Mostrar todas</button>
+        <button class="btn" type="button" onclick="revealBlanks('s2List', false)">Limpar</button>
+      </div>
+    </div>
+    <table class="ref-table">
+      <thead><tr><th>Verbo</th><th>eu</th><th>tu</th><th>ele / ela / você</th><th>nós</th><th>eles / vocês</th></tr></thead>
+      <tbody><tr><th>ir / ser</th><td><b>fui</b></td><td><b>foste</b></td><td><b>foi</b></td><td><b>fomos</b></td><td><b>foram</b></td></tr></tbody>
+    </table>
+    <div class="q-list" id="s2List"></div>
+  </section>
+
+  <!-- SLIDE 3: PARAGEM 3 -->
+  <section class="slide" data-s="3" style="--tone:#106675;--tint:#d8f2f2">
+    <div class="slide-head">
+      <div>
+        <h2>Paragem 3 · O que fizemos em Macau? (-ar / -er / -ir)</h2>
+        <span class="zh-block">對應練習第 3 站：規則動詞過去式詞尾（睇紅色下劃線詞尾，點擊空位顯示答案）</span>
+      </div>
+      <div class="controls">
+        <button class="btn primary" type="button" onclick="revealBlanks('s3List', true)">Mostrar todas</button>
+        <button class="btn" type="button" onclick="revealBlanks('s3List', false)">Limpar</button>
+      </div>
+    </div>
+    <table class="ref-table">
+      <thead><tr><th>Grupo</th><th>eu</th><th>tu</th><th>ele / ela</th><th>nós</th><th>eles / vocês</th></tr></thead>
+      <tbody>
+        <tr><th>-ar (visitar)</th><td>visit<span class="end-hl">ei</span></td><td>visit<span class="end-hl">aste</span></td><td>visit<span class="end-hl">ou</span></td><td>visit<span class="end-hl">ámos</span></td><td>visit<span class="end-hl">aram</span></td></tr>
+        <tr><th>-er (comer)</th><td>com<span class="end-hl">i</span></td><td>com<span class="end-hl">este</span></td><td>com<span class="end-hl">eu</span></td><td>com<span class="end-hl">emos</span></td><td>com<span class="end-hl">eram</span></td></tr>
+        <tr><th>-ir (subir)</th><td>sub<span class="end-hl">i</span></td><td>sub<span class="end-hl">iste</span></td><td>sub<span class="end-hl">iu</span></td><td>sub<span class="end-hl">imos</span></td><td>sub<span class="end-hl">iram</span></td></tr>
+      </tbody>
+    </table>
+    <div class="q-list" id="s3List"></div>
+  </section>
+
+  <!-- SLIDE 4: PARAGEM 4 -->
+  <section class="slide" data-s="4" style="--tone:#623e98;--tint:#eee5ff">
+    <div class="slide-head">
+      <div>
+        <h2>Paragem 4 · Segunda-feira na escola</h2>
+        <span class="zh-block">對應練習第 4 站：星期一返學傾偈（可高亮過去式動詞，再逐題核對 V / F）</span>
+      </div>
+      <div class="controls">
+        <button class="btn" id="btnPv" type="button" onclick="togglePv()">標示過去式動詞</button>
+        <button class="btn primary" type="button" onclick="solveS4()">Mostrar V/F</button>
+        <button class="btn" type="button" onclick="resetS4()">Limpar</button>
+      </div>
+    </div>
+
+    <div class="chat" id="chatBox">
+      <div class="msg">
+        <div class="spk">Inês</div>
+        <div class="bubble">Olá, Tiago! Como <span class="pv">foi</span> o fim de semana?
+          <span class="zh-block">嗨，Tiago！週末點呀？</span>
+        </div>
+      </div>
+      <div class="msg b">
+        <div class="spk">Tiago</div>
+        <div class="bubble"><span class="pv">Foi</span> ótimo! No sábado, <span class="pv">fui</span> às Ruínas de São Paulo com a minha irmã. Depois <span class="pv">subimos</span> à Fortaleza do Monte e <span class="pv">tirámos</span> fotos.
+          <span class="zh-block">好正呀！星期六我同家姐去咗大三巴，之後上咗大炮台仲影咗相。</span>
+        </div>
+      </div>
+      <div class="msg">
+        <div class="spk">Inês</div>
+        <div class="bubble">Que giro! Eu nunca <span class="pv">fui</span> lá em cima…
+          <span class="zh-block">好得意呀！我從來未上去過……</span>
+        </div>
+      </div>
+      <div class="msg b">
+        <div class="spk">Tiago</div>
+        <div class="bubble">A sério? Então <span class="imp">vai</span> connosco no próximo sábado! <span class="imp">Traz</span> água e <span class="imp">não te esqueças</span> do chapéu!
+          <span class="zh-block">真係㗎？咁下個星期六同我哋一齊去啦！帶水同埋唔好唔記得帶帽！</span>
+        </div>
+      </div>
+    </div>
+    <div class="q-list" id="s4List"></div>
+  </section>
+
+  <!-- SLIDE 5: PARAGEM 5 -->
+  <section class="slide" data-s="5" style="--tone:#9b315f;--tint:#ffe3ee">
+    <div class="slide-head">
+      <div>
+        <h2>Paragem 5 · A pares: «Já foste a…?»</h2>
+        <span class="zh-block">對應練習第 5 站：兩人問答＋全班舉手統計，最後直接打開 U8！</span>
+      </div>
+      <div class="controls">
+        <button class="btn" type="button" onclick="resetPoll()">重設統計</button>
+      </div>
+    </div>
+
+    <div class="scaffold">
+      <b>A:</b> Já <b>foste</b> a… / Já <b>visitaste</b>… / Já <b>comeste</b>…? <span class="zh">（你去過／參觀過／食過……未？）</span><br>
+      <b>B:</b> Sim, já <b>fui</b>! <b>Foi</b> ótimo! &nbsp;／&nbsp; Não, <b>ainda não fui</b>. <span class="zh">（去過，好正！／仲未去過。）</span><br>
+      <b>A:</b> Então <b>vai</b> lá no fim de semana! <span class="zh">（咁週末去行下啦！← 用番 U7 命令式！）</span>
+    </div>
+
+    <div class="poll-grid" id="pollGrid"></div>
+
+    <div class="u8-door">
+      <button class="btn primary" type="button" id="btnU8" onclick="document.getElementById('u8Reveal').classList.toggle('open')">
+        Abrir a Unidade 8 → <span class="zh" style="color:#fff">開啟第 8 單元</span>
+      </button>
+      <div class="u8-reveal" id="u8Reveal">
+        <h3>Unidade 8 · «Já foste a uma tourada?»</h3>
+        <p>Agora já sabes perguntar <b>«Já foste…?»</b> e responder <b>«Sim, já fui / Ainda não fui / Nunca fui»</b>!
+          <span class="zh-block">而家你已經識得問「你去過……未？」同講自己嘅過去經歷，可以正式進入 U8《Já foste a uma tourada?》！</span>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pager">
+  <button class="pbtn" id="prev" type="button">← Anterior</button>
+  <span class="step-ind" id="stepInd">1 / 6</span>
+  <button class="pbtn next" id="next" type="button">Seguinte →</button>
+</footer>
+
+<script>
+const BRIDGE = [
+  {u7:'Vai às Ruínas de São Paulo!', u7zh:'去大三巴啦！', u8:'Já foste às Ruínas de São Paulo? — Sim, já fui!', u8zh:'你去過大三巴未？——去過啦！'},
+  {u7:'Come um pastel de nata!', u7zh:'食個葡撻啦！', u8:'Ontem comi um pastel de nata.', u8zh:'我尋日食咗個葡撻。'},
+  {u7:'Visita o Templo de A-Má!', u7zh:'去參觀媽閣廟啦！', u8:'Já visitaste o Templo de A-Má? — Ainda não.', u8zh:'你參觀過媽閣廟未？——仲未呀。'},
+  {u7:'Sobe à Fortaleza do Monte!', u7zh:'上大炮台啦！', u8:'No sábado subimos à Fortaleza. Foi ótimo!', u8zh:'星期六我哋上咗大炮台，好正！'}
+];
+
+const S1 = [
+  {n:'Ex.', text:'<b>Vai</b> às Ruínas de São Paulo!', zh:'去大三巴啦！', ans:'u7', ex:true},
+  {n:'1', text:'Ontem <b>fui</b> às Ruínas de São Paulo.', zh:'尋日我去咗大三巴。', ans:'u8'},
+  {n:'2', text:'<b>Vira</b> à direita no próximo cruzamento.', zh:'下個路口轉右。', ans:'u7'},
+  {n:'3', text:'No sábado passado, <b>comi</b> pastéis de nata.', zh:'上個星期六我食咗葡撻。', ans:'u8'},
+  {n:'4', text:'<b>Já visitaste</b> o Templo de A-Má?', zh:'你參觀過媽閣廟未？', ans:'u8'},
+  {n:'5', text:'<b>Não te esqueças</b> do mapa!', zh:'唔好唔記得帶地圖！', ans:'u7'}
+];
+
+const S2 = [
+  {n:'1', pre:'No domingo passado, <b>eu</b>', ans:'fui', post:'à Praia de Hac Sá. <i>(ir)</i>', opts:['fui','foste','foi']},
+  {n:'2', pre:'<b>Tu</b> já', ans:'foste', post:'à Torre de Macau? <i>(ir)</i>', opts:['fui','foste','foram']},
+  {n:'3', pre:'Ontem, a <b>Ana</b>', ans:'foi', post:'ao Largo do Senado com a mãe. <i>(ir)</i>', opts:['foi','fomos','foste']},
+  {n:'4', pre:'No sábado, <b>nós</b>', ans:'fomos', post:'à Taipa de autocarro. <i>(ir)</i>', opts:['foram','fomos','foi']},
+  {n:'5', pre:'O Pedro e o Rui', ans:'foram', post:'ao Templo de A-Má. <i>(ir)</i>', opts:['fomos','foi','foram']},
+  {n:'6', pre:'O passeio a Coloane', ans:'foi', post:'ótimo! <i>(ser)</i>', opts:['fui','foi','foram']}
+];
+
+const S3 = [
+  {n:'1', pre:'Ontem, <b>eu</b>', ans:'visitei', post:'a Igreja de São Domingos. <i>(visitar)</i>', opts:['visitei','visitou','visitaste']},
+  {n:'2', pre:'<b>Tu</b>', ans:'tiraste', post:'muitas fotos nas Ruínas? <i>(tirar)</i>', opts:['tirei','tiraste','tirou']},
+  {n:'3', pre:'A <b>Inês</b>', ans:'comeu', post:'um pastel de nata na Rua da Palha. <i>(comer)</i>', opts:['comi','comeu','comeram']},
+  {n:'4', pre:'<b>Nós</b>', ans:'bebemos', post:'chá com leite depois do almoço. <i>(beber)</i>', opts:['bebi','bebeu','bebemos']},
+  {n:'5', pre:'<b>Eles</b>', ans:'subiram', post:'até à Fortaleza do Monte. <i>(subir)</i>', opts:['subiu','subimos','subiram']},
+  {n:'6', pre:'<b>Eu</b>', ans:'gostei', post:'muito do passeio! <i>(gostar)</i>', opts:['gostei','gostou','gostámos']}
+];
+
+const S4 = [
+  {n:'1', text:'O Tiago foi à Fortaleza do Monte no sábado.', zh:'Tiago 星期六去咗大炮台。', ans:'V'},
+  {n:'2', text:'A Inês já foi à Fortaleza do Monte.', zh:'Inês 已經去過大炮台。', ans:'F'},
+  {n:'3', text:'O Tiago não gostou do passeio.', zh:'Tiago 唔鍾意呢次出遊。', ans:'F'},
+  {n:'4', text:'O Tiago convida a Inês para ir com eles no próximo sábado.', zh:'Tiago 邀請 Inês 下星期六一齊去。', ans:'V'}
+];
+
+const POLL = [
+  {title:'1. Torre de Macau', zh:'澳門旅遊塔', q:'Já foste à Torre de Macau?', yes:0, no:0},
+  {title:'2. Ruínas de São Paulo', zh:'大三巴牌坊', q:'Já visitaste as Ruínas de São Paulo?', yes:0, no:0},
+  {title:'3. Rua da Felicidade', zh:'福隆新街', q:'Já comeste na Rua da Felicidade?', yes:0, no:0},
+  {title:'4. Festa tradicional', zh:'傳統節慶活動（→ U8）', q:'Já foste a uma festa tradicional?', yes:0, no:0}
+];
+
+let cur = 0;
+const slides = [...document.querySelectorAll('.slide')];
+const tabs = [...document.querySelectorAll('.tab')];
+
+function go(idx){
+  cur = Math.max(0, Math.min(slides.length - 1, idx));
+  slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+  tabs.forEach((t, i) => t.setAttribute('aria-current', i === cur ? 'true' : 'false'));
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').disabled = cur === slides.length - 1;
+  document.getElementById('stepInd').textContent = `${cur + 1} / ${slides.length}`;
+}
+
+tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+document.getElementById('prev').addEventListener('click', () => go(cur - 1));
+document.getElementById('next').addEventListener('click', () => go(cur + 1));
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') go(cur + 1);
+  if (e.key === 'ArrowLeft') go(cur - 1);
+});
+
+// Top tools
+document.getElementById('btnZh').addEventListener('click', e => {
+  const on = document.documentElement.classList.toggle('withZh');
+  e.currentTarget.setAttribute('aria-pressed', String(on));
+});
+document.getElementById('btnBig').addEventListener('click', e => {
+  const on = document.documentElement.classList.toggle('big');
+  e.currentTarget.setAttribute('aria-pressed', String(on));
+});
+document.getElementById('btnFull').addEventListener('click', () => {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+});
+
+// Render Slide 0
+const bGrid = document.getElementById('bridgeGrid');
+BRIDGE.forEach(item => {
+  const d = document.createElement('div');
+  d.className = 'flip';
+  d.tabIndex = 0;
+  d.innerHTML = `<span class="row-tag tag-u7">U7 · Instrução</span>
+    <div class="u7-txt">${item.u7}</div><span class="zh-block">${item.u7zh}</span>
+    <div class="u8-box"><span class="row-tag tag-u8">U8 · Passado</span>
+    <div class="u8-txt">${item.u8}</div><span class="zh-block">${item.u8zh}</span></div>`;
+  d.addEventListener('click', () => d.classList.toggle('open'));
+  d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); d.classList.toggle('open'); } });
+  bGrid.appendChild(d);
+});
+function flipAll(open){ document.querySelectorAll('.flip').forEach(f => f.classList.toggle('open', open)); }
+
+// Render Slide 1
+const s1El = document.getElementById('s1List');
+S1.forEach(item => {
+  const row = document.createElement('div');
+  row.className = 'q-item' + (item.ex ? ' is-ok' : '');
+  row.dataset.ans = item.ans;
+  row.innerHTML = `<div class="q-text"><span class="q-num">${item.n}</span>${item.text}<span class="zh-block">${item.zh}</span></div>
+    <div class="choices">
+      <button type="button" class="chip${item.ex && item.ans==='u7'?' ok':''}" data-v="u7">Instrução (U7)</button>
+      <button type="button" class="chip${item.ex && item.ans==='u8'?' ok':''}" data-v="u8">Passado (U8)</button>
+    </div>`;
+  row.querySelectorAll('.chip').forEach(btn => btn.addEventListener('click', () => {
+    const ok = btn.dataset.v === item.ans;
+    row.classList.toggle('is-ok', ok);
+    row.classList.toggle('is-no', !ok);
+    row.querySelectorAll('.chip').forEach(c => c.classList.remove('ok', 'no'));
+    btn.classList.add(ok ? 'ok' : 'no');
+  }));
+  s1El.appendChild(row);
+});
+function solveS1(){
+  s1El.querySelectorAll('.q-item').forEach(r => {
+    r.classList.remove('is-no'); r.classList.add('is-ok');
+    r.querySelectorAll('.chip').forEach(c => { c.classList.remove('no'); c.classList.toggle('ok', c.dataset.v === r.dataset.ans); });
+  });
+}
+function resetS1(){
+  s1El.querySelectorAll('.q-item').forEach((r, idx) => {
+    if (idx === 0) return;
+    r.classList.remove('is-ok', 'is-no');
+    r.querySelectorAll('.chip').forEach(c => c.classList.remove('ok', 'no'));
+  });
+}
+
+// Render Slides 2 & 3 (choice + tap-to-reveal blank)
+function renderFill(listId, items){
+  const el = document.getElementById(listId);
+  items.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'q-item';
+    row.innerHTML = `<div class="q-text"><span class="q-num">${item.n}</span>${item.pre}
+      <span class="blank-slot" title="點此顯示答案" data-ans="${item.ans}">______</span>${item.post}</div>
+      <div class="choices">${item.opts.map(o => `<button type="button" class="chip" data-v="${o}">${o}</button>`).join('')}</div>`;
+    const slot = row.querySelector('.blank-slot');
+    slot.addEventListener('click', () => {
+      const show = !slot.classList.contains('shown');
+      slot.classList.toggle('shown', show);
+      slot.textContent = show ? item.ans : '______';
+      row.classList.toggle('is-ok', show);
+      row.classList.remove('is-no');
+    });
+    row.querySelectorAll('.chip').forEach(btn => btn.addEventListener('click', () => {
+      const ok = btn.dataset.v === item.ans;
+      row.querySelectorAll('.chip').forEach(c => c.classList.remove('ok', 'no'));
+      btn.classList.add(ok ? 'ok' : 'no');
+      row.classList.toggle('is-ok', ok);
+      row.classList.toggle('is-no', !ok);
+      if (ok) { slot.textContent = item.ans; slot.classList.add('shown'); }
+    }));
+    el.appendChild(row);
+  });
+}
+renderFill('s2List', S2);
+renderFill('s3List', S3);
+
+function revealBlanks(listId, show){
+  document.getElementById(listId).querySelectorAll('.q-item').forEach(row => {
+    const slot = row.querySelector('.blank-slot');
+    slot.classList.toggle('shown', show);
+    slot.textContent = show ? slot.dataset.ans : '______';
+    row.classList.toggle('is-ok', show);
+    row.classList.remove('is-no');
+    row.querySelectorAll('.chip').forEach(c => {
+      c.classList.remove('no');
+      c.classList.toggle('ok', show && c.dataset.v === slot.dataset.ans);
+    });
+  });
+}
+
+// Render Slide 4
+function togglePv(){
+  const on = document.getElementById('chatBox').classList.toggle('show-pv');
+  document.getElementById('btnPv').textContent = on ? '隱藏過去式標示' : '標示過去式動詞';
+}
+const s4El = document.getElementById('s4List');
+S4.forEach(item => {
+  const row = document.createElement('div');
+  row.className = 'q-item';
+  row.dataset.ans = item.ans;
+  row.innerHTML = `<div class="q-text"><span class="q-num">${item.n}</span>${item.text}<span class="zh-block">${item.zh}</span></div>
+    <div class="choices">
+      <button type="button" class="chip" data-v="V">V (Verdadeiro)</button>
+      <button type="button" class="chip" data-v="F">F (Falso)</button>
+    </div>`;
+  row.querySelectorAll('.chip').forEach(btn => btn.addEventListener('click', () => {
+    const ok = btn.dataset.v === item.ans;
+    row.classList.toggle('is-ok', ok);
+    row.classList.toggle('is-no', !ok);
+    row.querySelectorAll('.chip').forEach(c => c.classList.remove('ok', 'no'));
+    btn.classList.add(ok ? 'ok' : 'no');
+  }));
+  s4El.appendChild(row);
+});
+function solveS4(){
+  s4El.querySelectorAll('.q-item').forEach(r => {
+    r.classList.remove('is-no'); r.classList.add('is-ok');
+    r.querySelectorAll('.chip').forEach(c => { c.classList.remove('no'); c.classList.toggle('ok', c.dataset.v === r.dataset.ans); });
+  });
+}
+function resetS4(){
+  s4El.querySelectorAll('.q-item').forEach(r => {
+    r.classList.remove('is-ok', 'is-no');
+    r.querySelectorAll('.chip').forEach(c => c.classList.remove('ok', 'no'));
+  });
+}
+
+// Render Slide 5 Poll
+const pollEl = document.getElementById('pollGrid');
+function renderPoll(){
+  pollEl.innerHTML = '';
+  POLL.forEach((p, idx) => {
+    const card = document.createElement('div');
+    card.className = 'poll-card';
+    card.innerHTML = `<h3>${p.title} <span class="zh">${p.zh}</span></h3>
+      <div class="poll-q">${p.q}</div>
+      <div class="poll-btns">
+        <button type="button" class="yes" data-i="${idx}" data-k="yes">✓ Já fui (${p.yes})</button>
+        <button type="button" class="no" data-i="${idx}" data-k="no">✗ Ainda não (${p.no})</button>
+      </div>`;
+    card.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      POLL[Number(b.dataset.i)][b.dataset.k]++;
+      renderPoll();
+    }));
+    pollEl.appendChild(card);
+  });
+}
+function resetPoll(){ POLL.forEach(p => { p.yes = 0; p.no = 0; }); renderPoll(); }
+renderPoll();
+go(0);
+</script>
+</body>
+</html>
