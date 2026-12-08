@@ -115,6 +115,12 @@ const AULA_SEED = [
   },
   {
     "group": "教師培訓",
+    "title": "同 AI 好好溝通",
+    "desc": "校本培訓 · 工作坊簡報",
+    "url": "https://jinnamcyber.github.io/ai-comm-workshop-school/%E7%B0%A1%E5%A0%B1-%E5%90%8CAI%E5%A5%BD%E5%A5%BD%E6%BA%9D%E9%80%9A.html"
+  },
+  {
+    "group": "教師培訓",
     "title": "AI 溝通工作坊",
     "desc": "校本版 · 示範教具",
     "url": "https://jinnamcyber.github.io/ai-comm-workshop-school/"
