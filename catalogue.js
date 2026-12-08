@@ -115,12 +115,6 @@ const AULA_SEED = [
   },
   {
     "group": "教師培訓",
-    "title": "中學互動教具 Hub",
-    "desc": "同 AI 好好溝通 · 代數、幾何、自然科學、資訊科技 · 10 件示範教具",
-    "url": "https://jinnamcyber.github.io/aula/stem-lab/"
-  },
-  {
-    "group": "教師培訓",
     "title": "同 AI 好好溝通",
     "desc": "校本培訓 · 工作坊簡報",
     "url": "https://jinnamcyber.github.io/ai-comm-workshop-school/%E7%B0%A1%E5%A0%B1-%E5%90%8CAI%E5%A5%BD%E5%A5%BD%E6%BA%9D%E9%80%9A.html"
