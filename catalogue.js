@@ -115,12 +115,6 @@ const AULA_SEED = [
   },
   {
     "group": "教師培訓",
-    "title": "教師AI培訓",
-    "desc": "同 AI 好好溝通 · 校本培訓 Notion 筆記",
-    "url": "https://app.notion.com/p/430308901b0581538342e13f31d9615b"
-  },
-  {
-    "group": "教師培訓",
     "title": "同 AI 好好溝通",
     "desc": "校本培訓 · 工作坊簡報",
     "url": "https://jinnamcyber.github.io/ai-comm-workshop-school/%E7%B0%A1%E5%A0%B1-%E5%90%8CAI%E5%A5%BD%E5%A5%BD%E6%BA%9D%E9%80%9A.html"
