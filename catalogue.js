@@ -87,7 +87,7 @@ const AULA_SEED = [
     "group": "小學與遊戲",
     "title": "搶答拔河",
     "desc": "小四數學與科學",
-    "url": "https://jinnamcyber.github.io/qiangda-bahe/"
+    "url": "https://jinnamcyber.github.io/jogos-de-aula/timss-tug.html"
   },
   {
     "group": "小學與遊戲",
@@ -139,6 +139,7 @@ const AULA_SEED = [
   }
 ];
 const AULA_EXISTING_INTERNAL = [
+  "qiangda-bahe/index.html",
   "sc1-u2-caso/index.html",
   "sc1-u2-caso/output/caso-u2.html",
   "ai-comm-workshop/index.html",
