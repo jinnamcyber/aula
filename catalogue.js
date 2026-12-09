@@ -116,7 +116,7 @@ const AULA_SEED = [
   {
     "group": "教師培訓",
     "title": "中學教師培訓示範教件",
-    "desc": "20 個電子白板教件 · 教件預覽及 Prompt",
+    "desc": "22 份電子白板教件 · 12 份培訓精選 · 附 Prompt",
     "url": "https://jinnamcyber.github.io/aula/ai-workshop-secondary/"
   },
   {
