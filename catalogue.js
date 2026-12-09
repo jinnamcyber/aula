@@ -55,8 +55,8 @@ const AULA_SEED = [
   },
   {
     "group": "SC1 葡語",
-    "title": "Agência 99 · 偵探破案課",
-    "desc": "SC1R APOIO U2 · 互動白板與 iPad（Sala 405）",
+    "title": "Esquadra 405 · O Caso da Mochila",
+    "desc": "SC1R APOIO U2 · 偵探破案課 · 白板與 iPad 即時互動 · 40 分鐘",
     "url": "https://agencia99-sc1-u2.jinnamcyber.workers.dev/"
   },
   {
