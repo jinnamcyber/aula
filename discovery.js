@@ -1,7 +1,7 @@
 // Public lesson discovery. The homepage remains usable from its embedded catalogue.
 const AulaDiscovery = (() => {
   const owner = 'jinnamcyber', origin = 'https://jinnamcyber.github.io';
-  const key = 'aula.public-catalogue.v2', interval = 10 * 60 * 1000;
+  const key = 'aula.public-catalogue.v3', interval = 10 * 60 * 1000;
   const skipped = /^(?:[._].*|src|source|templates?|assets?|scripts?|tests?|qa|backups?|versions?|drafts?|node_modules|vendor|fixtures|admin|turma|professor|solucoes)$/i;
   const legacy = new Set(AULA_EXISTING_INTERNAL);
   const seedUrls = new Set(AULA_SEED.filter(x=>!x.local).map(x=>x.url));
@@ -10,6 +10,8 @@ const AulaDiscovery = (() => {
   function read(){try{const value=JSON.parse(localStorage.getItem(key));if(value&&value.repos&&Array.isArray(value.direct))return value}catch{}return {repos:{},direct:[],checked:0}}
   function eligible(path, repo){
     if(!path||!(/\.html?$/i.test(path))||legacy.has(repo+'/'+path))return false;
+    // The two workshop entry points lead to the complete lesson catalogue.
+    if(repo === 'ai-comm-workshop-secondary' || (repo === 'aula' && path.startsWith('ai-workshop-secondary/')))return false;
     const parts=path.normalize('NFD').replace(/[\u0300-\u036f]/g,'').split('/');
     return !parts.some(part=>skipped.test(part)||/(?:^|[-_. ])(?:test|spec|backup|draft|template|solucoes|solucao|professor|answers?|teacher|admin)(?:$|[-_. ])/i.test(part)||/答案|教師版|草稿|備份/.test(part));
   }

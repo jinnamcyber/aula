@@ -61,12 +61,6 @@ const AULA_SEED = [
   },
   {
     "group": "SC1 葡語",
-    "title": "U2 偵探破案 · 誰拿了書包？",
-    "desc": "O caso da mochila · Lições 1–6",
-    "url": "https://jinnamcyber.github.io/sc1-u2-caso/"
-  },
-  {
-    "group": "SC1 葡語",
     "title": "描述物件與人物",
     "desc": "Descrição de objetos e pessoas",
     "url": "https://jinnamcyber.github.io/sc1-apoio-u2/"
@@ -115,21 +109,27 @@ const AULA_SEED = [
   },
   {
     "group": "教師培訓",
-    "title": "同 AI 好好溝通",
+    "title": "中學教師培訓簡報",
+    "desc": "同 AI 好好溝通 · 課堂投影用",
+    "url": "https://jinnamcyber.github.io/aula/ai-workshop-secondary/%E7%B0%A1%E5%A0%B1-%E5%90%8CAI%E5%A5%BD%E5%A5%BD%E6%BA%9D%E9%80%9A-%E4%B8%AD%E5%AD%B8%E7%89%88.html"
+  },
+  {
+    "group": "教師培訓",
+    "title": "中學教師培訓示範教件",
+    "desc": "20 個電子白板教件 · 教件預覽及 Prompt",
+    "url": "https://jinnamcyber.github.io/aula/ai-workshop-secondary/"
+  },
+  {
+    "group": "教師培訓",
+    "title": "小學教師培訓簡報",
     "desc": "校本培訓 · 工作坊簡報",
     "url": "https://jinnamcyber.github.io/ai-comm-workshop-school/%E7%B0%A1%E5%A0%B1-%E5%90%8CAI%E5%A5%BD%E5%A5%BD%E6%BA%9D%E9%80%9A.html"
   },
   {
     "group": "教師培訓",
-    "title": "AI 溝通工作坊",
+    "title": "小學教師培訓示範教件",
     "desc": "校本版 · 示範教具",
     "url": "https://jinnamcyber.github.io/ai-comm-workshop-school/"
-  },
-  {
-    "group": "教師培訓",
-    "title": "AI 溝通工作坊",
-    "desc": "示範教具",
-    "url": "https://jinnamcyber.github.io/ai-comm-workshop/"
   },
   {
     "group": "教師培訓",
@@ -139,6 +139,9 @@ const AULA_SEED = [
   }
 ];
 const AULA_EXISTING_INTERNAL = [
+  "sc1-u2-caso/index.html",
+  "sc1-u2-caso/output/caso-u2.html",
+  "ai-comm-workshop/index.html",
   "ai-comm-workshop-school/01-植物的組成.html",
   "ai-comm-workshop-school/02-朗讀即時回饋.html",
   "ai-comm-workshop-school/03-天氣與衣物.html",
