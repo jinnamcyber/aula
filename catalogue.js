@@ -66,6 +66,12 @@ const AULA_SEED = [
     "url": "https://jinnamcyber.github.io/sc1-apoio-u2/"
   },
   {
+    "group": "SC2R 寫作",
+    "title": "U3 寫邀請｜U2–U3 過渡練習",
+    "desc": "RDP · Da Frase ao Documento · 從告示、廣告和海報到私人及正式邀請",
+    "url": "https://jinnamcyber.github.io/aula/sc2r/u2-u3-convite/"
+  },
+  {
     "group": "小學與遊戲",
     "title": "飲食習慣",
     "desc": "P4B · Hábitos alimentares",
@@ -139,6 +145,7 @@ const AULA_SEED = [
   }
 ];
 const AULA_EXISTING_INTERNAL = [
+  "aula/sc2r/u2-u3-convite/ficha.html",
   "qiangda-bahe/index.html",
   "sc1-u2-caso/index.html",
   "sc1-u2-caso/output/caso-u2.html",
