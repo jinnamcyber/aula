@@ -72,6 +72,12 @@ const AULA_SEED = [
     "url": "https://jinnamcyber.github.io/aula/sc2r/u2-u3-convite/"
   },
   {
+    "group": "SC2R 寫作",
+    "title": "U3 正課｜寫兩封邀請",
+    "desc": "RDP · Da Frase ao Documento · 用同一組活動資料寫私人邀請同正式邀請",
+    "url": "https://jinnamcyber.github.io/aula/sc2r/u3-o-convite/"
+  },
+  {
     "group": "小學與遊戲",
     "title": "飲食習慣",
     "desc": "P4B · Hábitos alimentares",
