@@ -4,6 +4,12 @@ const AULA_SEED = [
   {"group": "SG1 / M1 葡語", "title": "SG1 A/B · 12 月補測", "desc": "學生作答，按老師指示開啟 · 需代碼", "url": "https://jinnamcyber.github.io/aula/sg1/lp-202612-r2/"},
   {
     "group": "SG3 葡語",
+    "title": "U8 過去式與傳統文化",
+    "desc": "Já foste a uma tourada? · 課文查詞與原聲聽力",
+    "url": "https://jinnamcyber.github.io/aula/SG3/U8/"
+  },
+  {
+    "group": "SG3 葡語",
     "title": "U7–U8 過渡練習",
     "desc": "De «Vai!» a «Já foste?» · 命令式到過去式",
     "url": "https://jinnamcyber.github.io/aula/SG3/U7-U8-Transicao/"
