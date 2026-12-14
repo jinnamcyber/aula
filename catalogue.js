@@ -1,4 +1,7 @@
 const AULA_SEED = [
+  {"group": "SG1 / M1 葡語", "title": "M1 · Bloco 1 跟書白板", "desc": "U1–U9 知識地圖，U7–U9 課堂、聽力及訪問 · 需代碼", "url": "https://jinnamcyber.github.io/aula/sg1/m1-bloco1/"},
+  {"group": "SG1 / M1 葡語", "title": "SG1 A/B · 12 月測驗", "desc": "學生作答，完成後下載作答檔 · 需代碼", "url": "https://jinnamcyber.github.io/aula/sg1/lp-20261201/"},
+  {"group": "SG1 / M1 葡語", "title": "SG1 A/B · 12 月補測", "desc": "學生作答，按老師指示開啟 · 需代碼", "url": "https://jinnamcyber.github.io/aula/sg1/lp-202612-r2/"},
   {
     "group": "SG3 葡語",
     "title": "U7–U8 過渡練習",
