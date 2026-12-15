@@ -1,6 +1,6 @@
 const AULA_SEED = [
   {"group": "SG1 / M1 葡語", "title": "SG1 A/B · 原卷｜全班對卷", "desc": "12 月測驗評卷 · 點按揭曉答案 · 聽力由老師核對 · 免密碼", "url": "https://jinnamcyber.github.io/aula/sg1/lp-20261201/professor/"},
-  {"group": "SG1 / M1 葡語", "title": "M1 · Bloco 1 互動白板", "desc": "U1–U9 · 80 個課堂畫面、原聲精讀、職業配對同聽寫 · 免密碼", "url": "https://jinnamcyber.github.io/aula/sg1/m1-bloco1/"},
+  {"group": "SG1 / M1 葡語", "title": "M1 · Bloco 1 互動白板", "desc": "U1–U9 · 19 組課文全有聲 · 課本原聲及歐葡男女配音 · 免密碼", "url": "https://jinnamcyber.github.io/aula/sg1/m1-bloco1/"},
   {"group": "SG1 / M1 葡語", "title": "SG1 A/B · 12 月測驗", "desc": "學生作答，完成後下載作答檔 · 需代碼", "url": "https://jinnamcyber.github.io/aula/sg1/lp-20261201/"},
   {"group": "SG1 / M1 葡語", "title": "SG1 A/B · 12 月補測", "desc": "學生作答，按老師指示開啟 · 需代碼", "url": "https://jinnamcyber.github.io/aula/sg1/lp-202612-r2/"},
   {
