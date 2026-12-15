@@ -2217,6 +2217,14 @@ function printFromBook(){
  if(p<5||p>97||[23,24,25].includes(p))t={...t,pp:[p],n:0,ch:t.ch,title:'Página '+p,ext:false,type:'reference'};
  return printPicker({...t,exact:p})
 }
+
+// Use the smallest available source for the selected SC1 pages.
+// The short files keep the original folios, starting at sheet index zero.
+const pagePacks=[
+ {first:41,last:43,file:'imprimir/SC1-Aluno-41-43.pdf'},
+ {first:41,last:55,file:'imprimir/SC1-Aluno-41-55.pdf'},
+ {first:1,last:104,file:data('print')}
+];
 let libraryRequest=null;
 function loadPrintLibrary(){
  if(window.PDFLib)return Promise.resolve(window.PDFLib);
@@ -2224,10 +2232,55 @@ function loadPrintLibrary(){
    const node=document.createElement('script');node.src='media/882eca792abe24e4f46d.js';
    node.onload=()=>resolve(window.PDFLib);
    node.onerror=()=>{node.remove();libraryRequest=null;reject(Error('Biblioteca indisponível'))};
-   document.head.append(node);
+   document.head.append(node)
  });
  return libraryRequest
 }
+async function paperBytes(pack,msg){
+ const response=await fetch(pack.file);
+ if(!response.ok)throw Error('Ficheiro indisponível');
+ let bytes;
+ if(!response.body?.getReader)bytes=new Uint8Array(await response.arrayBuffer());
+ else{
+   const total=Number(response.headers.get('content-length'))||0;
+   const reader=response.body.getReader(),chunks=[];let size=0,at=0;
+   while(true){
+    const {done,value}=await reader.read();if(done)break;
+    size+=value.byteLength;chunks.push(value);
+    if(size>=at){
+     const label=total?Math.min(100,Math.floor(100*size/total))+'%':(size/1e6).toFixed(1)+' MB';
+     if(msg.isConnected)msg.innerText=(theme.zh?'正在下載學生頁　':'A receber as páginas · ')+label;
+     at=size+96000
+    }
+   }
+   bytes=new Uint8Array(size);let pos=0;
+   for(const chunk of chunks){bytes.set(chunk,pos);pos+=chunk.length}
+ }
+ if(String.fromCharCode(...bytes.slice(0,5))!=='%PDF-')throw Error('PDF inválido');
+ if(msg.isConnected)msg.innerText=theme.zh?'整理列印頁面中…':'A preparar o PDF…';
+ return bytes
+}
+async function printablePages(a,b,msg){
+ const pack=pagePacks.find(p=>p.first<=a&&p.last>=b);
+ if(!pack)throw Error('Paginação');
+ if(pack.first===a&&pack.last===b)return paperBytes(pack,msg);
+ const {PDFDocument,PDFName}=await loadPrintLibrary();
+ if(printCache?.file!==pack.file){
+  const doc=await PDFDocument.load(await paperBytes(pack,msg),{updateMetadata:false});
+  if(doc.getPageCount()!==pack.last-pack.first+1)throw Error('Paginação');
+  for(const pg of doc.getPages())pg.node.delete(PDFName.of('Annots'));
+  printCache={file:pack.file,doc}
+ }
+ const dest=await PDFDocument.create();
+ dest.setTitle('SC1 · Livro do aluno · '+a+(a===b?'':'–'+b));
+ dest.setAuthor('Português · SC1');dest.setSubject('Passa a palavra!');
+ const indices=Array.from({length:b-a+1},(_,i)=>a-pack.first+i);
+ const copies=await dest.copyPages(printCache.doc,indices);
+ copies.forEach(pg=>dest.addPage(pg));
+ return dest.save({useObjectStreams:false})
+}
+
+
 async function makePDF(){
  if(printLock||!el('makePDF')||el('makePDF').disabled)return;
  const a=+el('fromPg').value,b=+el('toPg').value;
@@ -2238,30 +2291,7 @@ async function makePDF(){
  panel.querySelectorAll('.rangeChoice,.rangeTools input,.rangeTools button').forEach(t=>t.disabled=true);
  try{
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-  let bytes;
-  const direct=a===41&&b===55?'imprimir/SC1-Aluno-41-55.pdf':a===1&&b===104?data('print'):'';
-  if(direct){
-   const pdfResponse=await fetch(direct);
-   if(!pdfResponse.ok)throw Error('Ficheiro indisponível');
-   bytes=new Uint8Array(await pdfResponse.arrayBuffer());
-   if(String.fromCharCode(...bytes.slice(0,5))!=='%PDF-')throw Error('PDF inválido');
-  }else{
-   const {PDFDocument,PDFName}=await loadPrintLibrary();
-   if(!printCache){
-    const response=await fetch(data('print'));
-    if(!response.ok)throw Error('Livro indisponível');
-    const buffer=await response.arrayBuffer();
-    const doc=await PDFDocument.load(buffer,{updateMetadata:false});
-    for(const pg of doc.getPages())pg.node.delete(PDFName.of('Annots'));
-    if(doc.getPageCount()!==104)throw Error('Paginação');
-    printCache=doc;
-   }
-   const dest=await PDFDocument.create();
-   dest.setTitle('SC1 · Livro do aluno · '+a+(a===b?'':'–'+b));
-   dest.setAuthor('Português · SC1');dest.setSubject('Passa a palavra!');
-   const copies=await dest.copyPages(printCache,Array.from({length:b-a+1},(_,i)=>a-1+i));
-   copies.forEach(pg=>dest.addPage(pg));bytes=await dest.save({useObjectStreams:false})
-  }
+  const bytes=await printablePages(a,b,msg);
   if(!btn.isConnected||!panel.open||token!==printSeq)return;
   const href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
   const link=document.createElement('a');link.href=href;link.download='SC1-Aluno-'+a+(a===b?'':'-'+b)+'.pdf';
