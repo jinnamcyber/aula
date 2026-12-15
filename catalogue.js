@@ -65,6 +65,12 @@ const AULA_SEED = [
   },
   {
     "group": "SC1 葡語",
+    "title": "Passa a palavra! · SC1 APOIO",
+    "desc": "U2 → U4 · 41–55 頁 · U3 情境銜接、電台故事、聆聽、精讀與工作紙 · 教師白板含答案",
+    "url": "https://jinnamcyber.github.io/aula/sc1/"
+  },
+  {
+    "group": "SC1 葡語",
     "title": "Esquadra 405 · O Caso da Mochila",
     "desc": "SC1R APOIO U2 · 偵探破案課 · 白板與 iPad 即時互動 · 40 分鐘",
     "url": "https://agencia99-sc1-u2.jinnamcyber.workers.dev/"
